@@ -38,4 +38,4 @@ then open http://localhost:8000.
 
 Supervised by Dr. Yasser Elawady.
 
-Team members: Marwa Waheed, Aya Hussain, Youmna Abdelmenam, Youmna Waleed.
+Team members: Hoda Abdelnaser, Reham Mansour, Marwa Waheed, Aya Hussain, Youmna Abdelmenam, Youmna Waleed.

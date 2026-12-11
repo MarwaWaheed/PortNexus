@@ -4,10 +4,10 @@
 const TEAM = {
   staff: [
     { name: "Dr. Yasser Elawady", role: "Course Instructor", photo: "assets/team/yasser-elawady.jpeg" },
-    { name: "Hoda Abdelnaser", role: "Teaching Assistant", photo: "assets/team/hoda-abdelnaser.jpeg" },
-    { name: "Reham Mansour", role: "Teaching Assistant", photo: "assets/team/reham-mansour.jpeg" },
   ],
   members: [
+    { name: "Hoda Abdelnaser", role: "Team Member", photo: "assets/team/hoda-abdelnaser.jpeg" },
+    { name: "Reham Mansour", role: "Team Member", photo: "assets/team/reham-mansour.jpeg" },
     { name: "Marwa Waheed", role: "Team Member", photo: "assets/team/marwa-waheed.jpeg" },
     { name: "Aya Hussain", role: "Team Member", photo: "assets/team/aya-hussain.jpeg" },
     { name: "Youmna Abdelmenam", role: "Team Member", photo: "assets/team/youmna-abdelmenam.jpeg" },
