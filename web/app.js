@@ -6,6 +6,7 @@ let lang = 'en';
 try { lang = localStorage.getItem('portnexus-language') === 'ar' ? 'ar' : 'en'; } catch {}
 const drafts = new Map();
 let visibleTask = null;
+let arrivalPlayed = false;
 const html = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const caseTasks = c => tasks.filter(t => t.id.startsWith(c.id+'.'));
 const words = key => interfaceText[lang][key];
@@ -82,11 +83,11 @@ function containerScene() {
   const branding='<span class="model-logotype" lang="en">PORTNEXUS</span>';
   const doors='<span class="locking-bar"></span><span class="locking-bar"></span><span class="door-seam"></span>';
   return '<figure class="container-showcase"><div class="container-stage" id="container-stage" tabindex="0" role="group" aria-label="'+html(words('model'))+'" aria-describedby="container-help">'+
-    '<div class="container-shadow" aria-hidden="true"></div><div class="container-float" aria-hidden="true"><div class="container-model" id="container-model">'+
+    '<div class="stage-crane" aria-hidden="true"><i></i><i></i><i></i></div><div class="container-shadow" aria-hidden="true"></div><div class="container-float" aria-hidden="true"><div class="stage-sling"><i></i><i></i></div><div class="container-model" id="container-model">'+
     '<span class="container-face wall near">'+branding+'</span><span class="container-face wall far">'+branding+'</span>'+
     '<span class="container-face end doors">'+doors+'</span><span class="container-face end nose"></span>'+
     '<span class="container-face deck roof"></span><span class="container-face deck base"></span></div></div></div>'+
-    '<figcaption class="container-caption"><span id="container-help">'+html(words('rotate'))+'</span><button id="container-reset" type="button">'+html(words('resetView'))+'</button></figcaption></figure>';
+    '<figcaption class="container-caption"><span id="container-help">'+html(words('rotate'))+'</span><span class="container-buttons"><button class="replay" id="container-replay" type="button">'+html(words('replay'))+'</button><button id="container-reset" type="button">'+html(words('resetView'))+'</button></span></figcaption></figure>';
 }
 function enableContainer() {
   const stage=document.getElementById('container-stage'), model=document.getElementById('container-model');
@@ -96,9 +97,32 @@ function enableContainer() {
     model.style.setProperty('--pitch',pitch+'deg');
     model.style.setProperty('--yaw',yaw+'deg');
   }
-  function reset() {pitch=-15;yaw=-24;paint();}
+  function reset() {
+    stage.classList.remove('is-loading');
+    pitch=-15;yaw=-24;paint();
+  }
+  const floating=stage.querySelector('.container-float');
+  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  function replay() {
+    reset();
+    if(reduceMotion.matches)return;
+    // Force a new animation frame when Replay is clicked before the first lift ends.
+    void floating.offsetWidth;
+    stage.classList.add('is-loading');
+  }
+  floating.addEventListener('animationend',e=>{
+    if(e.animationName.startsWith('cargo-arrival'))stage.classList.remove('is-loading');
+  });
+  const replayButton=document.getElementById('container-replay');
+  replayButton.addEventListener('click',replay);
+  if(reduceMotion.matches)replayButton.hidden=true;
+  if(!arrivalPlayed) {
+    arrivalPlayed=true;
+    replay();
+  }
   stage.addEventListener('pointerdown',e=>{
     if(!e.isPrimary || e.button!==0)return;
+    stage.classList.remove('is-loading');
     start={id:e.pointerId,x:e.clientX,y:e.clientY,pitch,yaw};
     stage.setPointerCapture(e.pointerId);
     stage.classList.add('is-dragging');
@@ -118,6 +142,7 @@ function enableContainer() {
   stage.addEventListener('pointercancel',end);
   stage.addEventListener('lostpointercapture',end);
   stage.addEventListener('keydown',e=>{
+    if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home'].includes(e.key))stage.classList.remove('is-loading');
     switch(e.key){
       case 'ArrowLeft': yaw=(yaw-12)%360;break;
       case 'ArrowRight': yaw=(yaw+12)%360;break;
@@ -130,6 +155,23 @@ function enableContainer() {
     paint();
   });
   document.getElementById('container-reset').addEventListener('click',reset);
+}
+function animateCases() {
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window))return;
+  const cards=[...view.querySelectorAll('.case-card')];
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(!entry.isIntersecting)return;
+      entry.target.classList.remove('fleet-arrival');
+      observer.unobserve(entry.target);
+    });
+  },{threshold:0.1});
+  cards.forEach((card,i)=>{
+    card.style.setProperty('--arrival-delay',Math.min(i,2)*55+'ms');
+    card.classList.add('fleet-arrival');
+    card.addEventListener('focus',()=>card.classList.remove('fleet-arrival'),{once:true});
+    observer.observe(card);
+  });
 }
 function caseIllustration(id) {
   return '<span class="case-art case-art-'+id+'" aria-hidden="true"><span class="water-line"></span>'+
@@ -146,6 +188,7 @@ function overview() {
   '<section class="case-section wrap" id="cases-heading" tabindex="-1"><div class="section-head"><h2>'+html(words('indexTitle'))+'</h2><p>'+html(words('indexText'))+'</p></div><div class="case-grid">'+cards+'</div></section>'+
   members;
   enableContainer();
+  animateCases();
 }
 function renderCase(c) {
   view.innerHTML='<div class="wrap page">'+pageTitle(titleNumber('case',c.id),c.title,c.description)+
