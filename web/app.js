@@ -53,9 +53,9 @@ function display(value) {
   return typeof value==='number'||typeof value==='bigint'||typeof value==='string'&&/^[\d+−., %µt-]+$/.test(value)?'<bdi dir="ltr">'+content+'</bdi>':content;
 }
 function setShell(route) {
-  const scope=route.startsWith('task-4.')||route==='case-4'?'task-4.2':route.startsWith('case-')||route.startsWith('task-')&&route!=='task-2.2'?'cases':route;
+  const scope=route.startsWith('task-4.')||route==='case-4'?'task-4.2':route.startsWith('case-')||route.startsWith('task-')?'cases':route;
   nav.setAttribute('aria-label',words('nav'));
-  nav.innerHTML=[['overview','overview'],['cases','cases'],['task-2.2','demo'],['task-4.2','audit']].map(([path,key])=>
+  nav.innerHTML=[['overview','overview'],['cases','cases'],['task-4.2','audit']].map(([path,key])=>
     '<a class="nav-link'+(scope===path?' active':'')+'" href="#'+path+'"'+(scope===path?' aria-current="page"':'')+'>'+html(words(key))+'</a>').join('');
   document.documentElement.lang=lang;
   document.documentElement.dir=lang==='ar'?'rtl':'ltr';
@@ -64,7 +64,7 @@ function setShell(route) {
   langButton.lang=lang==='ar'?'en':'ar';
   langButton.setAttribute('aria-label',words('languageLabel'));
   document.getElementById('skip').textContent=words('skip');
-  document.getElementById('footer').innerHTML='<span>'+html(words('footer'))+'</span><a href="https://github.com/MarwaWaheed/PortNexus">'+html(words('github'))+' ↗</a>';
+  document.getElementById('footer').innerHTML='<a href="https://github.com/MarwaWaheed/PortNexus">'+html(words('github'))+' ↗</a>';
 }
 function table(headers, rows) {
   if(!rows.length) return '<p>'+html(words('noRows'))+'</p>';
@@ -78,12 +78,74 @@ function results(data) {
 function pageTitle(eyebrow, heading, description) {
   return '<div class="page-head"><span class="eyebrow">'+eyebrow+'</span><h1>'+html(heading)+'</h1><p>'+html(description)+'</p></div>';
 }
+function containerScene() {
+  const branding='<span class="model-logotype" lang="en">PORTNEXUS</span>';
+  const doors='<span class="locking-bar"></span><span class="locking-bar"></span><span class="door-seam"></span>';
+  return '<figure class="container-showcase"><div class="container-stage" id="container-stage" tabindex="0" role="group" aria-label="'+html(words('model'))+'" aria-describedby="container-help">'+
+    '<div class="container-shadow" aria-hidden="true"></div><div class="container-float" aria-hidden="true"><div class="container-model" id="container-model">'+
+    '<span class="container-face wall near">'+branding+'</span><span class="container-face wall far">'+branding+'</span>'+
+    '<span class="container-face end doors">'+doors+'</span><span class="container-face end nose"></span>'+
+    '<span class="container-face deck roof"></span><span class="container-face deck base"></span></div></div></div>'+
+    '<figcaption class="container-caption"><span id="container-help">'+html(words('rotate'))+'</span><button id="container-reset" type="button">'+html(words('resetView'))+'</button></figcaption></figure>';
+}
+function enableContainer() {
+  const stage=document.getElementById('container-stage'), model=document.getElementById('container-model');
+  let pitch=-15,yaw=-24,start=null;
+  const clamp=(value,low,high)=>Math.min(high,Math.max(low,value));
+  function paint() {
+    model.style.setProperty('--pitch',pitch+'deg');
+    model.style.setProperty('--yaw',yaw+'deg');
+  }
+  function reset() {pitch=-15;yaw=-24;paint();}
+  stage.addEventListener('pointerdown',e=>{
+    if(!e.isPrimary || e.button!==0)return;
+    start={id:e.pointerId,x:e.clientX,y:e.clientY,pitch,yaw};
+    stage.setPointerCapture(e.pointerId);
+    stage.classList.add('is-dragging');
+  });
+  stage.addEventListener('pointermove',e=>{
+    if(start?.id!==e.pointerId)return;
+    yaw=(start.yaw+(e.clientX-start.x)*0.52)%360;
+    pitch=clamp(start.pitch-(e.clientY-start.y)*0.32,-65,45);
+    paint();
+  });
+  function end(e) {
+    if(start?.id!==e.pointerId)return;
+    start=null;
+    stage.classList.remove('is-dragging');
+  }
+  stage.addEventListener('pointerup',end);
+  stage.addEventListener('pointercancel',end);
+  stage.addEventListener('lostpointercapture',end);
+  stage.addEventListener('keydown',e=>{
+    switch(e.key){
+      case 'ArrowLeft': yaw=(yaw-12)%360;break;
+      case 'ArrowRight': yaw=(yaw+12)%360;break;
+      case 'ArrowUp': pitch=clamp(pitch-8,-65,45);break;
+      case 'ArrowDown': pitch=clamp(pitch+8,-65,45);break;
+      case 'Home': reset();break;
+      default: return;
+    }
+    e.preventDefault();
+    paint();
+  });
+  document.getElementById('container-reset').addEventListener('click',reset);
+}
+function caseIllustration(id) {
+  return '<span class="case-art case-art-'+id+'" aria-hidden="true"><span class="water-line"></span>'+
+    '<span class="terminal-crane"><i></i><i></i><i></i></span><span class="case-boat">'+
+    '<span class="boat-hull"></span><span class="boat-bridge"><i></i></span><span class="boat-load">'+
+    '<i></i><i></i><i></i><i></i><i></i><i></i></span></span></span>';
+}
 function overview() {
-  const cards=cases.map(localizedCase).map(c=>'<a class="case-card" href="#case-'+c.id+'"><div class="case-meta"><span class="chapter-number">'+titleNumber('case',c.id)+'</span></div><h3>'+html(c.short)+'</h3><p>'+html(c.description)+'</p><footer><span><bdi>'+caseTasks(c).length+'</bdi> '+html(words('tasks'))+'</span>'+iconArrow+'</footer></a>').join('');
-  const values=runTask('2.2',hand,100).pairs.map(([key,val])=>'<div><span>'+display(key)+'</span><strong>'+display(val)+'</strong></div>').join('');
-  view.innerHTML='<section class="hero"><div class="wrap hero-inner"><div class="hero-copy"><span class="eyebrow">'+html(words('course'))+'</span><h1><bdi lang="en">PortNexus</bdi></h1><p class="hero-lead">'+html(words('hero'))+'</p><p>'+html(words('heroText'))+'</p><div class="hero-actions">'+link('cases',html(words('explore'))+' '+iconArrow,'action primary')+link('task-2.2',html(words('demo')),'action secondary')+'</div></div></div><span class="hero-caption">'+html(words('photo'))+'</span></section>'+
+  const cards=cases.map(localizedCase).map(c=>'<a class="case-card" href="#case-'+c.id+'">'+caseIllustration(c.id)+
+    '<div class="case-summary"><span class="chapter-number">'+titleNumber('case',c.id)+'</span><h3>'+html(c.short)+'</h3><p>'+html(c.description)+'</p></div>'+
+    '<div class="case-end"><small><bdi>'+caseTasks(c).length+'</bdi> '+html(words('tasks'))+'</small><span>'+html(words('openCase'))+' '+iconArrow+'</span></div></a>').join('');
+  const members=projectTeam.length?'<section class="team-section wrap"><h2>'+html(words('team'))+'</h2><ul>'+projectTeam.map(name=>'<li>'+html(name)+'</li>').join('')+'</ul></section>':'';
+  view.innerHTML='<section class="hero"><div class="wrap hero-inner"><div class="hero-copy"><span class="eyebrow">'+html(words('course'))+'</span><h1><bdi lang="en">PortNexus</bdi></h1><p class="hero-lead">'+html(words('hero'))+'</p><p>'+html(words('heroText'))+'</p><div class="hero-actions">'+link('cases',html(words('explore'))+' '+iconArrow,'action primary')+'</div></div>'+containerScene()+'</div></section>'+
   '<section class="case-section wrap" id="cases-heading" tabindex="-1"><div class="section-head"><h2>'+html(words('indexTitle'))+'</h2><p>'+html(words('indexText'))+'</p></div><div class="case-grid">'+cards+'</div></section>'+
-  '<section class="feature"><div class="feature-inner wrap"><img src="terminal.jpg" width="960" height="640" loading="lazy" alt="'+html(words('photo'))+'"><div class="feature-copy"><span class="eyebrow">'+titleNumber('task','2.2')+'</span><h2>'+html(words('traceTitle'))+'</h2><p>'+html(words('traceText'))+'</p><div class="featured-values">'+values+'</div>'+link('task-2.2',html(words('traceLink'))+' '+iconArrow)+'</div></div></section>';
+  members;
+  enableContainer();
 }
 function renderCase(c) {
   view.innerHTML='<div class="wrap page">'+pageTitle(titleNumber('case',c.id),c.title,c.description)+

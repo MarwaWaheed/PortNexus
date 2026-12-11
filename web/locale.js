@@ -2,28 +2,28 @@ const interfaceText = {
   en: {
     skip:'Skip to content', nav:'Project navigation', overview:'Overview', cases:'Cases', demo:'Run a demo', audit:'Code audit', github:'GitHub', menuLanguage:'العربية', languageLabel:'Switch to Arabic', title:'PortNexus — CS 201 Project',
     course:'CS 201 · FALL 2026–2027', hero:'Automated Container Terminal', heroText:'An interactive guide to the assignment. Learn what each task does in the terminal, then run the algorithms on a sample.',
-    explore:'Explore the four cases', photo:'Container terminal · aerial view', case:'Case', task:'Task', tasks:'tasks', indexTitle:'The four cases', indexText:'Follow the order of the instructor’s assignment. Each task explains the problem, input and output.',
+    explore:'Explore the four cases', photo:'Container terminal · aerial view', model:'Interactive shipping container', rotate:'Drag to rotate · arrow keys also work', resetView:'Reset view', case:'Case', task:'Task', tasks:'tasks', indexTitle:'The four cases', indexText:'Follow the order of the instructor’s assignment. Each task explains the problem, input and output.',
     traceTitle:'A 100-ton vessel', traceText:'Try the instructor’s hand-trace example and compare the mixed greedy plan, the exact solution and the fractional upper bound.', traceLink:'Open the vessel example',
-    casePurpose:'What this case does', lesson:'What does this task do?', input:'What you enter', output:'What you get', example:'Example to try', scenario:'Run the example', data:'Input data', run:'Run comparison', reset:'Reset sample', results:'Results', analysis:'Complexity and analysis', noRows:'No rows to display.', caseReport:'Case report on GitHub', footer:'PortNexus · CS 201 Algorithm Design',
+    casePurpose:'What this case does', lesson:'What does this task do?', input:'What you enter', output:'What you get', example:'Example to try', scenario:'Run the example', data:'Input data', run:'Run comparison', reset:'Reset sample', results:'Results', analysis:'Complexity and analysis', noRows:'No rows to display.', caseReport:'Case report on GitHub', team:'Project team',
     invalid:'Enter a valid numeric input in the supported range.', indexNote:'Linear reports the original index. Binary search reports the sorted index.',
     fragments:'Fragments', finding:'Finding', tightBound:'Tight bound', inspect:'Inspect a fragment', original:'Original code', revised:'Corrected code', fragment:'Fragment', before:'Before', after:'After', memory:'Extra space after', oldNew:'Before and after',
     f5Title:'F5 · Constant result', f5Help:'Both recursive calls return zero, so the result can be returned directly.',
     f8Title:'F8 · Iterative Fibonacci', f8Help:'Two accumulators avoid repeated recursion. The checked C++ result supports n ≤ 93.',
     auditTime:'Reference timings in milliseconds (Node.js). The original F5 was stopped after 20 million calls for n=30 and n=40.',
-    openAudit:'See the defect report', loadInstructor:'Load the assignment example', defaultExample:'Load the sample', limits:'Use the input format shown below.'
+    openAudit:'See the defect report', openCase:'Open case', loadInstructor:'Load the assignment example', defaultExample:'Load the sample', limits:'Use the input format shown below.'
   },
   ar: {
     skip:'انتقل إلى المحتوى', nav:'التنقّل في المشروع', overview:'الرئيسية', cases:'الحالات', demo:'جرّب مثالًا', audit:'تدقيق الكود', github:'GitHub', menuLanguage:'English', languageLabel:'التبديل إلى الإنجليزية', title:'PortNexus — مشروع تصميم الخوارزميات',
     course:'⁦CS 201⁩ · خريف ⁦2026–2027⁩', hero:'محطة الحاويات الآلية', heroText:'دليل تفاعلي للتكليف. افهم دور كل مهمة في الميناء، ثم جرّب الخوارزميات على مثال جاهز.',
-    explore:'استكشف الحالات الأربع', photo:'منظر جوي لمحطة حاويات', case:'الحالة', task:'المهمة', tasks:'مهام', indexTitle:'حالات المشروع الأربع', indexText:'بنفس ترتيب ملف التكليف. في كل مهمة شرح للمشكلة والمدخلات والناتج.',
+    explore:'استكشف الحالات الأربع', photo:'منظر جوي لمحطة حاويات', model:'حاوية شحن تفاعلية', rotate:'اسحب لتدوير الحاوية أو استخدم مفاتيح الأسهم', resetView:'إعادة الزاوية', case:'الحالة', task:'المهمة', tasks:'مهام', indexTitle:'حالات المشروع الأربع', indexText:'بنفس ترتيب ملف التكليف. في كل مهمة شرح للمشكلة والمدخلات والناتج.',
     traceTitle:'تحميل سفينة سعتها 100 طن', traceText:'جرّب مثال التتبّع اليدوي من التكليف وقارن التحميل الجشع والحل الأمثل والحد الأعلى الكسري.', traceLink:'افتح مثال تحميل السفينة',
-    casePurpose:'الحالة دي بتعمل إيه؟', lesson:'التاسك ده بيعمل إيه؟', input:'هتدخل إيه؟', output:'هيطلع لك إيه؟', example:'مثال للتجربة', scenario:'شغّل المثال', data:'المدخلات', run:'شغّل المقارنة', reset:'إعادة المثال', results:'النتائج', analysis:'التعقيد والتحليل', noRows:'لا توجد صفوف لعرضها.', caseReport:'تقرير الحالة على GitHub', footer:'PortNexus · تصميم الخوارزميات CS 201',
+    casePurpose:'الحالة دي بتعمل إيه؟', lesson:'التاسك ده بيعمل إيه؟', input:'هتدخل إيه؟', output:'هيطلع لك إيه؟', example:'مثال للتجربة', scenario:'شغّل المثال', data:'المدخلات', run:'شغّل المقارنة', reset:'إعادة المثال', results:'النتائج', analysis:'التعقيد والتحليل', noRows:'لا توجد صفوف لعرضها.', caseReport:'تقرير الحالة على GitHub', team:'فريق المشروع',
     invalid:'أدخل قيمة رقمية صالحة ضمن النطاق المسموح.', indexNote:'البحث الخطي يعرض الفهرس في القائمة الأصلية، والبحث الثنائي يعرض الفهرس في القائمة المرتبة.',
     fragments:'مقاطع الكود', finding:'الملاحظة', tightBound:'التعقيد المحكم', inspect:'افحص مقطعًا', original:'الكود الأصلي', revised:'الكود المصحّح', fragment:'المقطع', before:'قبل', after:'بعد', memory:'المساحة الإضافية بعد التحسين', oldNew:'قبل التحسين وبعده',
     f5Title:'F5 · نتيجة ثابتة', f5Help:'الاستدعاءان العوديان يرجعان صفرًا دائمًا، فممكن نرجع الصفر مباشرة.',
     f8Title:'F8 · فيبوناتشي بحلقة', f8Help:'بنحتفظ بآخر نتيجتين بدل تكرار الاستدعاءات. نسخة C++ تدعم n حتى 93 مع فحص النطاق.',
     auditTime:'أزمنة مرجعية بالمللي ثانية باستخدام Node.js. أُوقف F5 الأصلي عند 20 مليون استدعاء للحجمين 30 و40.',
-    openAudit:'افتح تقرير العيوب', loadInstructor:'حمّل مثال التكليف', defaultExample:'حمّل المثال', limits:'استخدم صيغة الإدخال الموضّحة تحت.'
+    openAudit:'افتح تقرير العيوب', openCase:'افتح الحالة', loadInstructor:'حمّل مثال التكليف', defaultExample:'حمّل المثال', limits:'استخدم صيغة الإدخال الموضّحة تحت.'
   }
 };
 

@@ -1,3 +1,6 @@
+// Add team member names here, in display order.
+const projectTeam = [];
+
 const cases = [
   { id: 1, short: 'Customs & manifests', title: 'Customs Manifest & Vessel Tracking Pipeline', icon: '▤', description: 'Sort incoming vessels, detect duplicate manifests, search flagged IDs, and combine gate arrivals.' },
   { id: 2, short: 'Vessel loading', title: 'Vessel Stowage & Bulk Cargo Allocation', icon: '▱', description: 'Compare fractional, indivisible, and two-barge cargo allocation strategies.' },
