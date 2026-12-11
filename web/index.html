@@ -1,26 +1,32 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="PortNexus algorithm design project for CS 201.">
-  <title>PortNexus — Terminal Operations Lab</title>
+  <meta name="description" content="An interactive, bilingual guide to the PortNexus CS 201 terminal algorithms project.">
+  <meta name="theme-color" content="#f8f7f1">
+  <title>PortNexus — CS 201 Project</title>
+  <link rel="preload" href="harbor-daylight.jpg" as="image">
   <link rel="stylesheet" href="style.css">
   <script defer src="data.js"></script>
+  <script defer src="locale.js"></script>
   <script defer src="algorithms.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <aside class="rail">
-    <a href="#overview" class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>PortNexus</strong><small>Container terminal</small></span></a>
-    <nav id="navigation" aria-label="Project cases"></nav>
-    <div class="rail-foot"><span>CS 201</span><small>Fall 2026–2027</small></div>
-  </aside>
-  <main id="main">
-    <header class="top"><div id="breadcrumb">Workspace <span>/</span> Overview</div><span class="edition">ALGORITHM DESIGN PROJECT</span></header>
-    <div id="view" class="content"></div>
+  <a class="skip" id="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a href="#overview" class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>PortNexus</span></a>
+      <nav id="navigation" aria-label="Project navigation"></nav>
+      <button type="button" class="language" id="language" aria-label="Switch to Arabic" lang="ar">العربية</button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div id="breadcrumb" class="breadcrumb"></div>
+    <div id="view"></div>
   </main>
-  <noscript>Enable JavaScript to use the algorithm lab.</noscript>
+  <footer id="footer" class="site-footer"></footer>
+  <noscript>Enable JavaScript to use the algorithm lab. فعّل JavaScript لتشغيل تجارب الخوارزميات.</noscript>
 </body>
 </html>

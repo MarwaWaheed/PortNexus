@@ -2,10 +2,10 @@ const metrics = (pairs, columns, rows) => ({ pairs, columns, rows });
 const fmt = n => typeof n === 'bigint' ? n.toLocaleString('en-US') : typeof n === 'number' ? Number(n.toFixed(4)).toLocaleString('en-US') : n;
 const lines = input => input.trim().split(/\r?\n/).filter(line => line.trim());
 const csv = input => input.trim() ? input.trim().split(/[,\s]+/).filter(Boolean) : [];
-function numberList(input) {
+function numberList(input, limit = 200) {
   const out = csv(input).map(Number);
   if (out.some(n => !Number.isFinite(n))) throw Error('Enter valid numbers.');
-  if (out.length > 200) throw Error('Use at most 200 readings per list.');
+  if (out.length > limit) throw Error('Use at most ' + limit + ' readings per list.');
   return out;
 }
 function cargoList(input, mixed) {
@@ -220,7 +220,7 @@ function runTask(id,input,a,b) {
     case '1.4':{
       const rows=lines(input);
       if(rows.length!==2)throw Error('Enter two nonempty lines of numbers.');
-      return metrics([],['Method','Comparisons','Shifts','Merged ledger'],ledgerResults(...rows.map(numberList)));
+      return metrics([],['Method','Comparisons','Shifts','Merged ledger'],ledgerResults(...rows.map(line=>numberList(line))));
     }
     case '2.1': {
       const items=cargoList(input,false);
@@ -269,7 +269,7 @@ function runTask(id,input,a,b) {
       return metrics([['Routes',routes],['Naive calls',2n*fib(a)-1n]],['Method','Routes','Time (µs)'],[['Naive',slow?slow[0]:'—',slow?slow[1]:'Skipped above n=29'],['Iterative DP',routes,dp]]);
     }
     case '3.4':{
-      const a=numberList(input);if(!a.length)throw Error('Enter at least one sensor weight.');
+      const a=numberList(input,1024);if(!a.length)throw Error('Enter at least one sensor weight.');
       return metrics([],['Method','Minimum','Maximum','Comparisons'],extremes(a));
     }
     default: throw Error('Select a task.');
