@@ -299,3 +299,72 @@ body.ar .ship-name { transform-box: fill-box; transform-origin: center; transfor
   .port-scene { top: auto; height: 58%; }
   .hero-shade, body.ar .hero-shade { background: linear-gradient(180deg, rgba(7,26,46,.95) 0%, rgba(7,26,46,.6) 55%, rgba(7,26,46,0) 80%); }
 }
+
+/* ---------- Four cases: animated illustrations ---------- */
+#cases { position: relative; padding-top: 7rem; }
+.wave-divider { position: absolute; top: 0; left: 0; width: 100%; height: 70px; overflow: hidden; line-height: 0; }
+.wave-divider svg { width: calc(100% + 240px); height: 100%; }
+.wave-divider .wd1 { animation: wd 7s linear infinite; }
+.wave-divider .wd2 { animation: wd 4.5s linear infinite reverse; }
+@keyframes wd { to { transform: translateX(-120px); } }
+
+.case-tab.active .ico { animation: bobicon 2s ease-in-out infinite; }
+@keyframes bobicon { 50% { transform: translateY(-4px) rotate(-4deg); } }
+
+.case-hero { display: grid; grid-template-columns: 1fr 1.05fr; gap: 2rem; align-items: center; margin-bottom: 2rem; }
+.case-hero .case-intro { margin-bottom: 0; }
+.case-art { border-radius: 14px; overflow: hidden; box-shadow: 0 14px 34px rgba(7,26,46,.25); border: 3px solid var(--c); background: #0b2a4a; }
+.case-svg { display: block; width: 100%; height: auto; }
+.task-card { opacity: 0; animation: cardin .5s ease forwards; animation-delay: calc(var(--i) * 90ms + 150ms); }
+@keyframes cardin { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+.c-cloud { animation: ccloud 30s linear infinite; }
+@keyframes ccloud { from { transform: translateX(-60px); } to { transform: translateX(460px); } }
+.c-wave { animation: cwave 4s linear infinite; }
+.c-wave2 { animation-duration: 3s; }
+@keyframes cwave { to { transform: translateX(-60px); } }
+
+/* Case 1: ships sort themselves */
+.sh { animation: 10s ease-in-out infinite; }
+.sh-a { animation-name: sha; } .sh-b { animation-name: shb; } .sh-c { animation-name: shc; } .sh-d { animation-name: shd; }
+@keyframes sha { 0%,15% { transform: translate(20px,158px); } 30% { transform: translate(95px,146px); } 45%,75% { transform: translate(170px,158px); } 85% { transform: translate(95px,146px); } 95%,100% { transform: translate(20px,158px); } }
+@keyframes shb { 0%,15% { transform: translate(95px,158px); } 30% { transform: translate(58px,170px); } 45%,75% { transform: translate(20px,158px); } 85% { transform: translate(58px,170px); } 95%,100% { transform: translate(95px,158px); } }
+@keyframes shc { 0%,15% { transform: translate(170px,158px); } 30% { transform: translate(208px,146px); } 45%,75% { transform: translate(245px,158px); } 85% { transform: translate(208px,146px); } 95%,100% { transform: translate(170px,158px); } }
+@keyframes shd { 0%,15% { transform: translate(245px,158px); } 30% { transform: translate(170px,170px); } 45%,75% { transform: translate(95px,158px); } 85% { transform: translate(170px,170px); } 95%,100% { transform: translate(245px,158px); } }
+.sorted-badge { opacity: 0; animation: badge 10s ease infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes badge { 0%,44% { opacity: 0; transform: scale(.6); } 48%,72% { opacity: 1; transform: scale(1); } 76%,100% { opacity: 0; transform: scale(.6); } }
+
+/* Case 2: loading the hold */
+.drop { animation: 9s ease-in infinite; opacity: 0; }
+.d1 { animation-name: drop1; } .d2 { animation-name: drop2; } .d3 { animation-name: drop3; }
+@keyframes drop1 { 0%,8% { transform: translateY(-130px); opacity: 0; } 9% { opacity: 1; } 17% { transform: translateY(0); } 19% { transform: translateY(-4px); } 21%,86% { transform: translateY(0); opacity: 1; } 94%,100% { opacity: 0; } }
+@keyframes drop2 { 0%,23% { transform: translateY(-130px); opacity: 0; } 24% { opacity: 1; } 32% { transform: translateY(0); } 34% { transform: translateY(-4px); } 36%,86% { transform: translateY(0); opacity: 1; } 94%,100% { opacity: 0; } }
+@keyframes drop3 { 0%,38% { transform: translateY(-130px); opacity: 0; } 39% { opacity: 1; } 47% { transform: translateY(0); } 49% { transform: translateY(-4px); } 51%,86% { transform: translateY(0); opacity: 1; } 94%,100% { opacity: 0; } }
+.grain { transform-box: fill-box; transform-origin: bottom; animation: grain 9s ease-out infinite; }
+@keyframes grain { 0%,54% { transform: scaleY(0); opacity: 1; } 66%,86% { transform: scaleY(1); opacity: 1; } 94%,100% { transform: scaleY(1); opacity: 0; } }
+.gauge { transform-box: fill-box; transform-origin: bottom; animation: gauge 9s ease infinite; }
+@keyframes gauge { 0%,8% { transform: scaleY(0); fill: #3aa76d; } 20% { transform: scaleY(.6); } 35% { transform: scaleY(.6); } 50% { transform: scaleY(.6); } 66%,86% { transform: scaleY(1); fill: #f28c28; } 96%,100% { transform: scaleY(0); fill: #3aa76d; } }
+.hook-line { animation: hookx 9s ease-in-out infinite; }
+@keyframes hookx { 0%,10% { transform: translate(131px,28px); } 22%,25% { transform: translate(179px,28px); } 37%,40% { transform: translate(227px,28px); } 52%,86% { transform: translate(280px,28px); } 100% { transform: translate(131px,28px); } }
+
+/* Case 3: crane stack transfer (positions set by JS) */
+.h-move { transition: transform .4s cubic-bezier(.45,.05,.35,1), height .4s cubic-bezier(.45,.05,.35,1); }
+
+/* Case 4: code audit */
+.scanner { animation: scan 3.5s ease-in-out infinite alternate; }
+@keyframes scan { to { transform: translateY(132px); } }
+.bug-bg { fill: transparent; animation: bugbg 8s ease infinite; }
+@keyframes bugbg { 0%,28% { fill: rgba(255,123,114,0); } 32%,55% { fill: rgba(255,123,114,.28); } 60%,88% { fill: rgba(126,231,135,.22); } 95%,100% { fill: rgba(126,231,135,0); } }
+.bug-tag { opacity: 0; animation: bugtag 8s ease infinite; }
+@keyframes bugtag { 0%,28% { opacity: 0; } 32%,55% { opacity: 1; } 58%,100% { opacity: 0; } }
+.fix-tag { opacity: 0; animation: fixtag 8s ease infinite; }
+@keyframes fixtag { 0%,57% { opacity: 0; } 61%,88% { opacity: 1; } 94%,100% { opacity: 0; } }
+.theta { opacity: 0; transform-box: fill-box; transform-origin: center; animation: theta 8s ease infinite; }
+@keyframes theta { 0%,62% { opacity: 0; transform: scale(.4); } 67% { opacity: 1; transform: scale(1.15); } 70%,88% { opacity: 1; transform: scale(1); } 94%,100% { opacity: 0; transform: scale(.4); } }
+.bigo text { animation: floatup 9s linear infinite; }
+.bigo .f2 { animation-delay: 2.2s; } .bigo .f3 { animation-delay: 4.5s; } .bigo .f4 { animation-delay: 6.7s; }
+@keyframes floatup { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(-210px); opacity: 0; } }
+
+@media (max-width: 980px) {
+  .case-hero { grid-template-columns: 1fr; }
+}

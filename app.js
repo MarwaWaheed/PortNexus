@@ -58,17 +58,20 @@ function renderCasePanel() {
   const panel = document.getElementById("case-panel");
   panel.style.setProperty("--c", c.color);
   panel.innerHTML = `
-    <div class="case-intro">
-      <div class="big">${c.icon}</div>
-      <div>
-        <h3>Case ${c.id}: ${esc(c.title)}</h3>
-        <span class="paradigm">${esc(c.paradigm)}</span>
-        <p>${esc(tx(c.story))}</p>
+    <div class="case-hero">
+      <div class="case-intro">
+        <div class="big">${c.icon}</div>
+        <div>
+          <h3>Case ${c.id}: ${esc(c.title)}</h3>
+          <span class="paradigm">${esc(c.paradigm)}</span>
+          <p>${esc(tx(c.story))}</p>
+        </div>
       </div>
+      <div class="case-art">${CASE_ART[c.id]}</div>
     </div>
     <div class="task-cards">
-      ${c.tasks.map((task) => `
-        <button class="task-card" data-task="${task.id}">
+      ${c.tasks.map((task, i) => `
+        <button class="task-card" data-task="${task.id}" style="--i:${i}">
           <span class="tid">Task ${task.id}</span>
           <h4>${esc(task.title)}</h4>
           <p>${esc(tx(task.story))}</p>
@@ -77,6 +80,7 @@ function renderCasePanel() {
     </div>`;
   // restart the fade-in animation
   panel.style.animation = "none"; void panel.offsetWidth; panel.style.animation = "";
+  startCaseArt(c.id);
   panel.querySelectorAll(".task-card").forEach((b) => b.addEventListener("click", () => {
     selectTask(b.dataset.task);
     document.getElementById("tasks").scrollIntoView({ behavior: "smooth" });
@@ -131,8 +135,7 @@ function renderTask() {
       </div>
       <div class="box out"><h4><span class="ic">📤</span>${t("hOutput")}</h4><p>${esc(tx(task.output))}</p></div>
       <div class="box wide"><h4><span class="ic">⚙️</span>${t("hApproach")}</h4><div class="chips">${task.approaches.map((a) => `<span class="chip">${esc(a)}</span>`).join("")}</div></div>
-      <div class="box find wide"><h4><span class="ic">🏆</span>${t("hFinding")}</h4><p>${esc(tx(task.finding))}</p></div>
-      <div class="box wide"><h4><span class="ic">📝</span>${t("hSubmit")}</h4><ul class="submit-list">${task.submit.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>`;
+      <div class="box find wide"><h4><span class="ic">🏆</span>${t("hFinding")}</h4><p>${esc(tx(task.finding))}</p></div>`;
     explain.style.animation = "none"; void explain.offsetWidth; explain.style.animation = "";
   } else {
     showCode();
