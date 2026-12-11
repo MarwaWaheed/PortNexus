@@ -1,0 +1,18 @@
+
+Version 1: Naive
+Valid subsets: 4
+Selected containers:
+  ISO-A
+Bulk loading:
+  Wheat: 5.00 weight units
+  Crude oil: 4.00 weight units
+Total value: 97.00
+
+Version 2: Optimized
+Valid subsets: 4
+Selected containers:
+  ISO-A
+Bulk loading:
+  Wheat: 5.00 weight units
+  Crude oil: 4.00 weight units
+Total value: 97.00

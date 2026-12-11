@@ -1,0 +1,46 @@
+
+n = 5
+Container 1: A -> C
+Container 2: A -> B
+Container 1: C -> B
+Container 3: A -> C
+Container 1: B -> A
+Container 2: B -> C
+Container 1: A -> C
+Container 4: A -> B
+Container 1: C -> B
+Container 2: C -> A
+Container 1: B -> A
+Container 3: C -> B
+Container 1: A -> C
+Container 2: A -> B
+Container 1: C -> B
+Container 5: A -> C
+Container 1: B -> A
+Container 2: B -> C
+Container 1: A -> C
+Container 3: B -> A
+Container 1: C -> B
+Container 2: C -> A
+Container 1: B -> A
+Container 4: B -> C
+Container 1: A -> C
+Container 2: A -> B
+Container 1: C -> B
+Container 3: A -> C
+Container 1: B -> A
+Container 2: B -> C
+Container 1: A -> C
+Moves: 31
+Total seconds: 1395
+Formula check: OK
+
+n = 10
+Moves: 1023
+Total seconds: 46035
+Formula check: OK
+
+n = 20
+Moves: 1048575
+Total seconds: 47185875
+Formula check: OK

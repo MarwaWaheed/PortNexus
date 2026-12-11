@@ -1,0 +1,31 @@
+
+Example 1: Highest total value fails | Capacity = 10.00
+
+Highest value-to-weight ratio
+  Wheat | weight loaded = 6.00 | value earned = 54.00
+  Crude oil | weight loaded = 4.00 | value earned = 28.00
+  Total value = 82.00
+
+Highest total value
+  Crude oil | weight loaded = 10.00 | value earned = 70.00
+  Total value = 70.00
+
+Lowest weight
+  Wheat | weight loaded = 6.00 | value earned = 54.00
+  Crude oil | weight loaded = 4.00 | value earned = 28.00
+  Total value = 82.00
+
+Example 2: Lowest weight fails | Capacity = 10.00
+
+Highest value-to-weight ratio
+  Fertilizer | weight loaded = 10.00 | value earned = 100.00
+  Total value = 100.00
+
+Highest total value
+  Fertilizer | weight loaded = 10.00 | value earned = 100.00
+  Total value = 100.00
+
+Lowest weight
+  Wheat | weight loaded = 5.00 | value earned = 5.00
+  Fertilizer | weight loaded = 5.00 | value earned = 50.00
+  Total value = 55.00

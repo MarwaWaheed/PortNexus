@@ -1,0 +1,21 @@
+
+Greedy fails, bound is tight | W1 = 6 | W2 = 4
+Greedy = 20 | Barge 1: C1 | Barge 2: C3
+Optimum = 27 | Barge 1: C2 | Barge 2: C1
+Fractional upper bound = 27.00
+
+Bound is loose | W1 = 5 | W2 = 5
+Greedy = 6 | Barge 1: C1 | Barge 2: C2
+Optimum = 6 | Barge 1: C2 | Barge 2: C3
+Fractional upper bound = 9.00
+
+Random instances: 200
+Average greedy value: 427.99
+Average optimum: 446.60
+Average upper bound: 459.64
+Greedy optimal: 65/200
+Tight upper bounds: 15/200
+Average greedy gap: 4.21%
+Maximum greedy gap: 25.50%
+Average bound excess: 3.10%
+Maximum bound excess: 17.04%

@@ -1,0 +1,22 @@
+target,linear_cmp,iterative_cmp,recursive_cmp,calls,check
+40,4,1,1,1,OK
+80,8,4,4,4,OK
+85,8,4,4,5,OK
+5,8,3,3,4,OK
+
+N = 1000000, missing target
+Linear comparisons: 1000000
+Iterative comparisons: 20
+Recursive comparisons: 20
+Recursive calls: 21
+
+Sort once (ms): 46.893200
+Linear per query (ms): 0.216427
+Iterative binary per query (ms): 0.000023
+Recursive binary per query (ms): 0.000030
+
+Estimated iterative break-even q: 217
+q,linear_total_ms,sort_plus_iterative_ms
+108,23.708400,46.896500
+217,48.384500,46.899700
+434,92.470000,46.905500

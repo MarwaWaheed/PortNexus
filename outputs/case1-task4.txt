@@ -1,0 +1,30 @@
+
+Interleaved IDs | n = 10000 | m = 5
+A. Append and sort | comparisons = 209705 | median = 0.352 ms | OK
+B. Two-pointer merge | comparisons = 8006 | median = 0.050 ms | OK
+C. Binary insertion | comparisons = 68 | shifts = 29995 | median = 0.004 ms | OK
+
+Batch at end | n = 10000 | m = 5
+A. Append and sort | comparisons = 166774 | median = 0.061 ms | OK
+B. Two-pointer merge | comparisons = 10000 | median = 0.023 ms | OK
+C. Binary insertion | comparisons = 65 | shifts = 0 | median = 0.000 ms | OK
+
+Interleaved IDs | n = 10000 | m = 100
+A. Append and sort | comparisons = 191308 | median = 0.124 ms | OK
+B. Two-pointer merge | comparisons = 10001 | median = 0.019 ms | OK
+C. Binary insertion | comparisons = 1336 | shifts = 504900 | median = 0.024 ms | OK
+
+Batch at end | n = 10000 | m = 100
+A. Append and sort | comparisons = 168449 | median = 0.059 ms | OK
+B. Two-pointer merge | comparisons = 10000 | median = 0.012 ms | OK
+C. Binary insertion | comparisons = 1300 | shifts = 0 | median = 0.001 ms | OK
+
+Interleaved IDs | n = 10000 | m = 10000
+A. Append and sort | comparisons = 710566 | median = 0.673 ms | OK
+B. Two-pointer merge | comparisons = 19999 | median = 0.018 ms | OK
+C. Binary insertion | comparisons = 139018 | shifts = 49995000 | median = 1.784 ms | OK
+
+Batch at end | n = 10000 | m = 10000
+A. Append and sort | comparisons = 363349 | median = 0.104 ms | OK
+B. Two-pointer merge | comparisons = 10000 | median = 0.010 ms | OK
+C. Binary insertion | comparisons = 133617 | shifts = 0 | median = 0.069 ms | OK

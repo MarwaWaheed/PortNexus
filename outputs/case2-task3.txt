@@ -1,0 +1,10 @@
+Three-container example (W = 50)
+0/1 greedy: 160
+0/1 optimum: 220
+
+Random instances: 500
+Optimal hits: 307
+Optimal hit rate: 61.40%
+Average gap: 1.72%
+Maximum gap: 31.25%
+Worst trial: 407 | W = 23 | greedy = 99 | optimum = 144

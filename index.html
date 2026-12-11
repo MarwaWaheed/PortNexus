@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PortNexus Automated Container Terminal | CS 201</title>
+  <meta name="description" content="Algorithm Design Project (CS 201): sorting, greedy, divide and conquer, recursion and dynamic programming applied to an automated container terminal." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚓</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" />
+  <link rel="stylesheet" href="styles.css?v=5" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand"><span class="brand-icon">⚓</span> PortNexus</a>
+      <nav class="nav-links">
+        <a href="#overview" data-i18n="navOverview">Overview</a>
+        <a href="#journey" data-i18n="navJourney">Journey</a>
+        <a href="#cases" data-i18n="navCases">Cases</a>
+        <a href="#tasks" data-i18n="navTasks">Tasks</a>
+        <a href="#team" data-i18n="navTeam">Team</a>
+      </nav>
+      <button class="lang-btn" id="lang-btn" aria-label="Switch language">عربي</button>
+    </div>
+  </header>
+
+  <!-- ============ HERO: animated port scene ============ -->
+  <section class="hero" id="top">
+    <svg class="port-scene" viewBox="0 0 1440 600" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#071a2e" />
+          <stop offset=".45" stop-color="#123a63" />
+          <stop offset=".8" stop-color="#d9825b" />
+          <stop offset="1" stop-color="#f6b26b" />
+        </linearGradient>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1d5d8c" />
+          <stop offset="1" stop-color="#06213a" />
+        </linearGradient>
+        <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#fff2c4" />
+          <stop offset=".35" stop-color="#ffc56b" />
+          <stop offset="1" stop-color="#ffc56b" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#fff6c8" stop-opacity=".7" />
+          <stop offset="1" stop-color="#fff6c8" stop-opacity="0" />
+        </linearGradient>
+        <g id="ctr">
+          <rect width="44" height="22" rx="1.5" />
+          <path d="M6 3v16M12 3v16M18 3v16M24 3v16M30 3v16M36 3v16" stroke="rgba(0,0,0,.22)" stroke-width="1.5" />
+        </g>
+        <g id="gull">
+          <path d="M0 0 q6 -7 12 0 q6 -7 12 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" />
+        </g>
+      </defs>
+
+      <!-- sky, sun, stars -->
+      <rect width="1440" height="600" fill="url(#sky)" />
+      <g class="stars" fill="#fff">
+        <circle cx="120" cy="40" r="1.2" /><circle cx="340" cy="90" r="1" /><circle cx="560" cy="30" r="1.4" />
+        <circle cx="780" cy="70" r="1" /><circle cx="980" cy="25" r="1.3" /><circle cx="1210" cy="60" r="1" />
+        <circle cx="1380" cy="35" r="1.2" /><circle cx="250" cy="150" r=".9" /><circle cx="1100" cy="130" r=".9" />
+      </g>
+      <circle class="sun" cx="1180" cy="330" r="140" fill="url(#sun)" />
+      <circle cx="1180" cy="330" r="42" fill="#ffe1a0" />
+
+      <!-- clouds -->
+      <g class="cloud cloud-1" fill="#ffffff" opacity=".18">
+        <ellipse cx="0" cy="0" rx="90" ry="18" /><ellipse cx="40" cy="-12" rx="50" ry="18" /><ellipse cx="-35" cy="-8" rx="40" ry="14" />
+      </g>
+      <g class="cloud cloud-2" fill="#ffffff" opacity=".12">
+        <ellipse cx="0" cy="0" rx="120" ry="20" /><ellipse cx="50" cy="-14" rx="60" ry="20" />
+      </g>
+      <g class="cloud cloud-3" fill="#ffd9b3" opacity=".25">
+        <ellipse cx="0" cy="0" rx="70" ry="12" /><ellipse cx="25" cy="-8" rx="35" ry="12" />
+      </g>
+
+      <!-- distant city skyline -->
+      <g fill="#0c2a47" opacity=".85">
+        <path d="M0 340 V300 h30 v-20 h20 v20 h25 v-45 h30 v45 h20 v-30 h35 v30 h18 v-60 h28 v60 h22 v-25 h30 v25 h40 v-38 h24 v38 h30 v-15 h40 v15 h45 v40 Z" />
+      </g>
+
+      <!-- lighthouse -->
+      <g class="lighthouse">
+        <path d="M60 345 l40 -6 l60 6 Z" fill="#0a2238" />
+        <polygon points="95,340 125,340 119,250 101,250" fill="#e8edf2" />
+        <rect x="100" y="270" width="20" height="10" fill="#d64545" />
+        <rect x="98" y="300" width="24" height="10" fill="#d64545" />
+        <rect x="97" y="236" width="26" height="14" fill="#2b3e52" />
+        <circle cx="110" cy="243" r="5" fill="#fff6c8" />
+        <path d="M95 236 h30 l-15 -12 Z" fill="#d64545" />
+        <polygon class="beam" points="110,243 420,205 420,281" fill="url(#beam)" />
+      </g>
+
+      <!-- sea -->
+      <rect y="340" width="1440" height="260" fill="url(#sea)" />
+      <rect x="1060" y="340" width="240" height="140" fill="#ffc56b" opacity=".12" class="sun-glare" />
+
+      <!-- ship far away sailing -->
+      <g class="ship-far">
+        <path d="M0 0 h110 l-12 14 h-88 Z" fill="#0b2034" />
+        <rect x="14" y="-10" width="16" height="10" fill="#d64545" /><rect x="31" y="-10" width="16" height="10" fill="#f28c28" />
+        <rect x="48" y="-10" width="16" height="10" fill="#2f8fd8" /><rect x="65" y="-10" width="16" height="10" fill="#16b4c4" />
+        <rect x="88" y="-22" width="12" height="22" fill="#e8edf2" />
+      </g>
+
+      <!-- back waves -->
+      <g class="waves waves-back">
+        <path d="M0 362 q30 -6 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 V600 H0Z" fill="#2a6f9e" opacity=".55" />
+      </g>
+
+      <!-- container yard on the quay -->
+      <g class="yard">
+        <rect x="960" y="430" width="480" height="170" fill="#33414f" />
+        <rect x="960" y="430" width="480" height="8" fill="#ffd166" opacity=".8" />
+        <rect x="960" y="438" width="480" height="40" fill="#24303c" />
+        <g transform="translate(1135 386)">
+          <use href="#ctr" fill="#d64545" /><use href="#ctr" x="46" fill="#2f8fd8" /><use href="#ctr" x="92" fill="#f28c28" /><use href="#ctr" x="138" fill="#3aa76d" /><use href="#ctr" x="184" fill="#d64545" /><use href="#ctr" x="230" fill="#16b4c4" />
+          <use href="#ctr" y="22" fill="#f28c28" /><use href="#ctr" x="46" y="22" fill="#a66bd6" /><use href="#ctr" x="92" y="22" fill="#2f8fd8" /><use href="#ctr" x="138" y="22" fill="#d64545" /><use href="#ctr" x="184" y="22" fill="#f2c94c" /><use href="#ctr" x="230" y="22" fill="#2f8fd8" />
+          <use href="#ctr" x="46" y="-22" fill="#3aa76d" /><use href="#ctr" x="92" y="-22" fill="#d64545" /><use href="#ctr" x="184" y="-22" fill="#16b4c4" /><use href="#ctr" x="230" y="-22" fill="#f28c28" />
+          <use href="#ctr" x="92" y="-44" fill="#f2c94c" /><use href="#ctr" x="230" y="-44" fill="#a66bd6" />
+        </g>
+        <!-- light tower -->
+        <rect x="1405" y="300" width="4" height="130" fill="#8796a5" />
+        <rect x="1395" y="295" width="24" height="8" fill="#c9d3dc" />
+        <circle class="blink" cx="1407" cy="291" r="3" fill="#ff5a5a" />
+      </g>
+
+      <!-- cargo ship at the quay -->
+      <g class="ship">
+        <path d="M520 404 h440 l-18 52 h-396 Z" fill="#1b2d40" />
+        <path d="M520 404 h440 l-4 12 h-432 Z" fill="#d64545" />
+        <path d="M546 456 h396 l-3 8 h-390 Z" fill="#7a2626" />
+        <text class="ship-name" x="575" y="440" fill="#e8edf2" font-family="Inter, sans-serif" font-weight="800" font-size="16" letter-spacing="3">PORTNEXUS</text>
+        <!-- bridge -->
+        <rect x="560" y="322" width="56" height="82" fill="#e8edf2" />
+        <rect x="566" y="330" width="44" height="8" fill="#123a63" /><rect x="566" y="346" width="44" height="8" fill="#123a63" />
+        <rect x="582" y="300" width="10" height="22" fill="#2b3e52" />
+        <rect x="582" y="296" width="10" height="5" fill="#d64545" />
+        <!-- cargo on deck -->
+        <g transform="translate(632 382)">
+          <use href="#ctr" fill="#2f8fd8" /><use href="#ctr" x="46" fill="#f28c28" /><use href="#ctr" x="92" fill="#3aa76d" /><use href="#ctr" x="138" fill="#d64545" /><use href="#ctr" x="184" fill="#16b4c4" /><use href="#ctr" x="230" fill="#f2c94c" />
+          <use href="#ctr" y="-22" fill="#d64545" /><use href="#ctr" x="46" y="-22" fill="#16b4c4" /><use href="#ctr" x="138" y="-22" fill="#2f8fd8" /><use href="#ctr" x="184" y="-22" fill="#f28c28" /><use href="#ctr" x="230" y="-22" fill="#a66bd6" />
+          <use href="#ctr" y="-44" fill="#f2c94c" /><use href="#ctr" x="138" y="-44" fill="#3aa76d" /><use href="#ctr" x="184" y="-44" fill="#d64545" />
+        </g>
+        <path d="M940 404 l12 -40 h6 l-6 40 Z" fill="#2b3e52" />
+      </g>
+
+      <!-- AGV (robot truck) on the quay -->
+      <g class="agv">
+        <rect x="-34" y="-14" width="68" height="12" rx="3" fill="#f2c94c" />
+        <rect x="-34" y="-4" width="68" height="4" fill="#c79a1c" />
+        <circle cx="-22" cy="2" r="5" fill="#1a1a1a" /><circle cx="22" cy="2" r="5" fill="#1a1a1a" />
+        <circle class="agv-light" cx="32" cy="-9" r="2" fill="#7CFFB2" />
+        <use href="#ctr" class="agv-load" x="-22" y="-36" fill="#16b4c4" />
+      </g>
+
+      <!-- gantry crane -->
+      <g class="crane">
+        <!-- legs -->
+        <path d="M990 432 L1002 250 h10 L1004 432 Z" fill="#e05d2a" />
+        <path d="M1090 432 L1078 250 h-10 L1080 432 Z" fill="#e05d2a" />
+        <rect x="996" y="300" width="88" height="8" fill="#c84c1d" />
+        <path d="M1000 432 L1080 308 M1080 432 L1000 308" stroke="#c84c1d" stroke-width="4" />
+        <rect x="984" y="428" width="28" height="8" fill="#2b2b2b" /><rect x="1068" y="428" width="28" height="8" fill="#2b2b2b" />
+        <!-- A-frame and stays -->
+        <path d="M1010 250 L1040 160 L1070 250" fill="none" stroke="#e05d2a" stroke-width="8" />
+        <path d="M1040 162 L640 236 M1040 162 L1160 236" stroke="#f0f0f0" stroke-width="2" />
+        <!-- boom -->
+        <rect x="630" y="236" width="540" height="14" fill="#e05d2a" />
+        <path d="M630 243 h540" stroke="#c84c1d" stroke-width="2" stroke-dasharray="8 6" />
+        <!-- machinery house -->
+        <rect x="1100" y="212" width="66" height="26" fill="#f2f2f2" />
+        <rect x="1108" y="218" width="12" height="8" fill="#123a63" />
+        <rect x="1036" y="252" width="20" height="16" fill="#2b3e52" />
+        <circle class="blink" cx="1040" cy="157" r="3" fill="#ff5a5a" />
+        <!-- trolley + spreader + container (animated) -->
+        <g class="trolley">
+          <rect x="-16" y="250" width="32" height="12" fill="#2b3e52" />
+          <rect class="cable" x="-1.5" y="262" width="3" height="120" fill="#cfd8e0" />
+          <g class="hook">
+            <rect x="-26" y="0" width="52" height="5" fill="#f2c94c" />
+            <use href="#ctr" class="hook-load" x="-22" y="5" fill="#f28c28" />
+          </g>
+        </g>
+      </g>
+
+      <!-- seagulls -->
+      <g class="gulls">
+        <use href="#gull" class="gull g1" />
+        <use href="#gull" class="gull g2" />
+        <use href="#gull" class="gull g3" />
+      </g>
+
+      <!-- front waves -->
+      <g class="waves waves-front">
+        <path d="M0 458 q40 -9 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 V600 H0Z" fill="#0d3a5f" opacity=".85" />
+      </g>
+      <g class="waves waves-front2">
+        <path d="M0 500 q50 -10 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 V600 H0Z" fill="#082a47" />
+      </g>
+      <rect x="960" y="456" width="480" height="144" fill="#2a3642" />
+      <rect x="960" y="456" width="480" height="6" fill="#1b232b" />
+      <g fill="#1b232b"><rect x="990" y="470" width="14" height="22" rx="3" /><rect x="1110" y="470" width="14" height="22" rx="3" /><rect x="1230" y="470" width="14" height="22" rx="3" /><rect x="1350" y="470" width="14" height="22" rx="3" /></g>
+    </svg>
+    <div class="hero-shade"></div>
+
+    <div class="container hero-content">
+      <p class="eyebrow" data-i18n="heroEyebrow">Algorithm Design · CS 201 · Fall 2026–2027</p>
+      <h1>PortNexus<br /><span>Automated Container Terminal</span></h1>
+      <p class="lead" data-i18n="heroLead"></p>
+      <div class="hero-actions">
+        <a href="#overview" class="btn btn-primary" data-i18n="heroBtn1">Start the tour</a>
+        <a href="#tasks" class="btn btn-ghost" data-i18n="heroBtn2">Browse the 15 tasks</a>
+      </div>
+      <div class="stats">
+        <div><strong data-count="4">0</strong><span data-i18n="statCases">Cases</span></div>
+        <div><strong data-count="15">0</strong><span data-i18n="statTasks">Tasks</span></div>
+        <div><strong data-count="12">0</strong><span data-i18n="statPrograms">C++ programs</span></div>
+        <div><strong data-count="1620">0</strong><span data-i18n="statLines">Lines of code</span></div>
+      </div>
+    </div>
+    <a href="#overview" class="scroll-cue" aria-label="Scroll down"><span></span></a>
+  </section>
+
+  <!-- ============ OVERVIEW ============ -->
+  <section id="overview" class="section">
+    <div class="container">
+      <h2 class="section-title reveal" data-i18n="ovTitle"></h2>
+      <p class="section-sub reveal" data-i18n="ovSub"></p>
+      <div class="flow reveal">
+        <div class="flow-step"><div class="flow-icon">🧭</div><h3 data-i18n="step1"></h3><p data-i18n="step1d"></p></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-step"><div class="flow-icon">📥</div><h3 data-i18n="step2"></h3><p data-i18n="step2d"></p></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-step"><div class="flow-icon">⚙️</div><h3 data-i18n="step3"></h3><p data-i18n="step3d"></p></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-step"><div class="flow-icon">🏆</div><h3 data-i18n="step4"></h3><p data-i18n="step4d"></p></div>
+      </div>
+      <div class="req reveal">
+        <h3 data-i18n="reqTitle"></h3>
+        <ol>
+          <li data-i18n="req1"></li>
+          <li data-i18n="req2"></li>
+          <li data-i18n="req3"></li>
+          <li data-i18n="req4"></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ JOURNEY ============ -->
+  <section id="journey" class="section section-dark">
+    <div class="container">
+      <h2 class="section-title reveal" data-i18n="jTitle"></h2>
+      <p class="section-sub reveal" data-i18n="jSub"></p>
+      <div class="journey reveal" id="journey-track">
+        <svg class="journey-line" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 20 H1000" />
+        </svg>
+        <div class="journey-boat" aria-hidden="true">🚢</div>
+        <div class="journey-steps" id="journey-steps"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CASES ============ -->
+  <section id="cases" class="section section-alt">
+    <div class="container">
+      <h2 class="section-title reveal" data-i18n="casesTitle"></h2>
+      <p class="section-sub reveal" data-i18n="casesSub"></p>
+      <div class="case-tabs" id="case-tabs" role="tablist"></div>
+      <div class="case-panel" id="case-panel"></div>
+    </div>
+  </section>
+
+  <!-- ============ TASK EXPLORER ============ -->
+  <section id="tasks" class="section">
+    <div class="container">
+      <h2 class="section-title reveal" data-i18n="tasksTitle"></h2>
+      <div class="explorer">
+        <aside class="explorer-side" id="explorer-side"></aside>
+        <div class="explorer-main">
+          <div class="explorer-head">
+            <div>
+              <p class="explorer-case" id="ex-case"></p>
+              <h3 id="ex-title"></h3>
+            </div>
+            <div class="tabs">
+              <button class="tab active" data-tab="explain" data-i18n="tabExplain">Explanation</button>
+              <button class="tab" data-tab="code" data-i18n="tabCode">Code</button>
+              <button class="tab" data-tab="output" data-i18n="tabOutput">Output</button>
+            </div>
+          </div>
+          <div id="explain-view" class="explain"></div>
+          <div id="code-view" class="code-wrap" hidden>
+            <button class="copy-btn" id="copy-btn" data-i18n="copy">Copy</button>
+            <pre><code id="ex-code" class="language-cpp">Loading…</code></pre>
+            <p class="explorer-path" id="ex-path"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TEAM ============ -->
+  <section id="team" class="section section-alt">
+    <div class="container">
+      <h2 class="section-title reveal" data-i18n="staffTitle"></h2>
+      <div id="staff-grid" class="team-grid"></div>
+      <h2 class="section-title reveal" style="margin-top:3.5rem" data-i18n="teamTitle"></h2>
+      <div id="team-grid" class="team-grid"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>⚓ <span data-i18n="footer"></span></p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/cpp.min.js"></script>
+  <script src="data.js?v=5"></script>
+  <script src="app.js?v=5"></script>
+</body>
+</html>
