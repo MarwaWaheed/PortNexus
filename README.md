@@ -1,52 +1,84 @@
-# ⚓ PortNexus Automated Container Terminal
+# ⚓ PortNexus — Automated Container Terminal
 
-**Algorithm Design Project · CS 201 · Fall 2026–2027**
+PortNexus is a simulated smart container port where every daily operation becomes an algorithm problem. Ships have to be scheduled, cargo has to be loaded for maximum value, cranes have to move container stacks safely, and the port's own software has to be audited for slow or broken code.
 
-[Open the live PortNexus website](https://portnexus-nu.vercel.app/)
+For each problem I implemented at least two different algorithms in C++, measured them (comparisons, operations and running time), analyzed their time complexity mathematically, and picked the best approach. The project also includes an animated, bilingual (English / Arabic) website that explains every problem in plain language and shows the code and real program output.
 
-The project applies algorithm design paradigms (sorting, searching, greedy, divide and conquer, recursion and dynamic programming) to a simulated container terminal: gantry cranes, vessel loading, customs manifests and AGV routing.
+## What's inside
 
-## Analysis and experiments
+The port is organized into four areas, with 15 problems in total.
 
-- [Case 1 — Customs manifest and tracking](Case%201/analysis.md)
-- [Case 2 — Vessel stowage and allocation](Case%202/analysis.md)
-- [Case 3 — Gantry crane and yard combinatorics](Case%203/analysis.md)
-- Case 4 — [Complexity](Case%204/Task%201/analysis.md), [defects](Case%204/Task%202/defect-report.md), and [optimization](Case%204/Task%203/optimization.md)
+### 📋 Customs & vessel tracking: sorting and searching
+| Problem | What it solves | Algorithms compared |
+| --- | --- | --- |
+| Berth scheduling | Order waiting ships by penalty ÷ tonnage | Insertion, selection, merge, quick sort (median-of-three), adaptive hybrid |
+| Duplicate records | Find a container code that appears twice | Brute force vs. sort-then-scan |
+| Hazardous cargo lookup | Answer many "is this container dangerous?" queries | Linear search vs. iterative and recursive binary search |
+| Gate check-in merge | Insert a batch of new trucks into a sorted ledger | Re-sort vs. two-pointer merge vs. binary insertion |
 
-The included 100-ton hand trace yields 250 (mixed greedy), 280 (hybrid exact), and 292 (fractional upper bound).
+### 🚢 Vessel stowage: greedy and knapsack
+| Problem | What it solves | Algorithms compared |
+| --- | --- | --- |
+| Bulk tanker loading | Load divisible cargo (grain, oil) for maximum value | Three greedy rules (fractional knapsack) |
+| Hybrid loading | Mix closed containers with divisible bulk cargo | Subset enumeration + naive fill vs. prefix sums + binary search |
+| Indivisible containers | How often does greedy fail when cargo can't be split? | Ratio greedy vs. exhaustive search over 500 random cases |
+| Two-barge dispatch | Split containers between two barges | Sequential greedy vs. exhaustive 3ⁿ assignment vs. fractional bound |
 
-## Structure
+### 🏗️ Cranes & yard: recursion, divide and conquer, dynamic programming
+| Problem | What it solves | Algorithms compared |
+| --- | --- | --- |
+| Stack re-marshaling | Move a container stack A → C without putting heavy on light | Recursive transfer, M(n) = 2ⁿ − 1 |
+| Cable wear | Total wear cost of all crane moves | Recursive count vs. closed-form formula |
+| AGV routes | Count the routes of a robot vehicle moving 1 or 2 blocks | Naive recursion vs. O(n) dynamic programming |
+| Axle-load extremes | Find the lightest and heaviest sensor reading | Two scans vs. divide and conquer |
+
+### 🖥️ Software audit: complexity analysis
+| Problem | What it solves |
+| --- | --- |
+| Growth analysis | Tight Θ bounds and recurrences for nine code fragments (F1–F9) |
+| Defect audit | Find fragments that never stop or overflow, and fix them |
+| Optimization | Rewrite the two slowest fragments: Θ(2ⁿ) → Θ(1) and Θ(φⁿ) → Θ(n) |
+
+## Highlights
+
+- Merge sort needs **8,725** comparisons on 1,000 random ships; selection sort needs **499,500**.
+- Binary search finds a container among **1,000,000** IDs in **20** comparisons.
+- Ratio-greedy finds the true optimum in only **61.4%** of 500 random 0/1 loading cases.
+- Moving a 20-container stack takes **1,048,575** crane moves, about **546 days**.
+- Dynamic programming counts AGV routes for n = 40 **millions of times faster** than naive recursion.
+
+Detailed analysis: [Customs](Case%201/analysis.md) · [Stowage](Case%202/analysis.md) · [Cranes](Case%203/analysis.md) · [Complexity](Case%204/Task%201/analysis.md) · [Defects](Case%204/Task%202/defect-report.md) · [Optimization](Case%204/Task%203/optimization.md)
+
+## Project structure
 
 ```
-Case 1/   Customs Manifest & Vessel Tracking Pipeline   (Tasks 1–4)
-Case 2/   Vessel Stowage & Bulk Cargo Allocation        (Tasks 1–4)
-Case 3/   Gantry Crane & Yard Combinatorics             (Tasks 1–4)
-Case 4/   TOS Code Audit                                (Tasks 1–3)
-outputs/  Program output of every task
-index.html, styles.css, app.js, data.js, art.js, assets/   Project website
+Case 1/   Customs & vessel tracking      (4 programs + analysis)
+Case 2/   Vessel stowage                 (4 programs + analysis)
+Case 3/   Cranes & yard                  (4 programs + analysis)
+Case 4/   Software audit                 (analysis, defect report, 2 programs)
+outputs/  Real output of every program
+index.html, styles.css, app.js, data.js, art.js, assets/   The website
 ```
 
-## Build and run
+## Run the code
 
-Each task with a `main.cpp` is a separate C++17 console program. Use an optimized build when measuring execution times:
+Every task is a standalone C++17 program:
 
 ```bash
 g++ -O2 -std=c++17 -o main "Case 1/Task 1/main.cpp"
 ./main
 ```
 
-## Website
+## Run the website locally
 
-The site is static HTML/CSS/JS at the repository root and is deployed on Vercel with no build step. To preview it locally, serve the folder with any static server:
+The site is plain HTML, CSS and JavaScript with no build step:
 
 ```bash
 python -m http.server 8000
 ```
 
-then open http://localhost:8000.
+Then open http://localhost:8000.
 
-## Team
+## Built with
 
-Supervised by Dr. Yasser Elawady.
-
-Team members: Hoda Abdelnaser, Reham Mansour, Marwa Waheed, Aya Hussain, Youmna Abdelmenam, Youmna Waleed.
+C++17 · HTML · CSS · JavaScript · SVG animation · Vercel

@@ -3,7 +3,7 @@
 
 const TEAM = {
   staff: [
-    { name: "Dr. Yasser Elawady", role: "Course Instructor", photo: "assets/team/yasser-elawady.jpeg" },
+    { name: "Dr. Yasser Elawady", role: "Supervisor", photo: "assets/team/yasser-elawady.jpeg" },
   ],
   members: [
     { name: "Hoda Abdelnaser", role: "Team Member", photo: "assets/team/hoda-abdelnaser.jpeg" },
@@ -475,7 +475,6 @@ const CASES = [
 const I18N = {
   en: {
     navOverview: "Overview", navJourney: "Journey", navCases: "Cases", navTasks: "Tasks", navTeam: "Team",
-    heroEyebrow: "Algorithm Design · CS 201 · Fall 2026–2027",
     heroLead: "A smart port that schedules ships, loads cargo, moves cranes and audits its own software, using sorting, greedy, divide & conquer, recursion and dynamic programming.",
     heroBtn1: "Start the tour", heroBtn2: "Browse the 15 tasks",
     statCases: "Cases", statTasks: "Tasks", statPrograms: "C++ programs", statLines: "Lines of code",
@@ -485,11 +484,6 @@ const I18N = {
     step2: "The input", step2d: "The data we give the program: ships, containers, weights…",
     step3: "The algorithms", step3d: "At least two ways to solve it, implemented in C++.",
     step4: "The result", step4d: "Comparisons, time and proofs that show which one is best.",
-    reqTitle: "What the course asks for",
-    req1: "Implement and compare at least two approaches for every task.",
-    req2: "Derive the exact or asymptotic time complexity.",
-    req3: "Justify why the chosen method is the best.",
-    req4: "Deliver a technical report (PDF), the code (Case_1 – Case_4) and a README.",
     jTitle: "A container's journey", jSub: "The four cases follow a container through the port, from paperwork to the software that runs it all.",
     casesTitle: "The four cases", casesSub: "Choose a case, then open any task to see what it asks, what goes in, what comes out, and the code.",
     tasksTitle: "Task explorer",
@@ -500,11 +494,9 @@ const I18N = {
     fullReport: "Read the full report",
     staffTitle: "Supervision", teamTitle: "Team members",
     copy: "Copy", copied: "Copied!",
-    footer: "PortNexus Automated Container Terminal · CS 201 Algorithm Design Project · 2026",
   },
   ar: {
     navOverview: "الفكرة", navJourney: "الرحلة", navCases: "الكيسات", navTasks: "التاسكات", navTeam: "الفريق",
-    heroEyebrow: "تصميم الخوارزميات · CS 201 · خريف 2026–2027",
     heroLead: "ميناء ذكي بيرتب السفن، ويحمّل البضاعة، ويحرّك الأوناش، ويراجع السوفتوير بتاعه، باستخدام الترتيب والـ Greedy والـ Divide & Conquer والـ Recursion والـ Dynamic Programming.",
     heroBtn1: "ابدأ الجولة", heroBtn2: "تصفّح الـ 15 تاسك",
     statCases: "كيسات", statTasks: "تاسك", statPrograms: "برنامج C++", statLines: "سطر كود",
@@ -514,11 +506,6 @@ const I18N = {
     step2: "المدخلات", step2d: "البيانات اللي بندّيها للبرنامج: سفن، حاويات، أوزان…",
     step3: "الخوارزميات", step3d: "طريقتين على الأقل للحل، مكتوبين بـ C++.",
     step4: "النتيجة", step4d: "مقارنات ووقت وإثباتات بتوضح أنهي طريقة أحسن.",
-    reqTitle: "الدكتور طالب إيه؟",
-    req1: "نكتب ونقارن طريقتين على الأقل لكل تاسك.",
-    req2: "نحسب الـ Time complexity بالظبط أو بشكل تقريبي.",
-    req3: "نثبت ليه الطريقة اللي اخترناها هي الأحسن.",
-    req4: "نسلّم Report بصيغة PDF، والكود (Case_1 لـ Case_4)، وملف README.",
     jTitle: "رحلة الحاوية", jSub: "الكيسات الأربعة ماشيين مع الحاوية جوه الميناء، من الورق لحد السوفتوير اللي بيشغّل كل حاجة.",
     casesTitle: "الكيسات الأربعة", casesSub: "اختار كيس، وافتح أي تاسك عشان تشوف هي طالبة إيه، بنديها إيه، بتطلع إيه، والكود بتاعها.",
     tasksTitle: "مستكشف التاسكات",
@@ -529,6 +516,5 @@ const I18N = {
     fullReport: "اقرا التقرير كامل",
     staffTitle: "الإشراف", teamTitle: "أعضاء الفريق",
     copy: "نسخ", copied: "اتنسخ!",
-    footer: "ميناء PortNexus الآلي للحاويات · مشروع تصميم الخوارزميات CS 201 · 2026",
   },
 };

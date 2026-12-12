@@ -154,7 +154,7 @@ async function showCode() {
   const task = currentTask;
 
   if (currentTab === "code" && task.codeFile === "fragments") {
-    pathEl.textContent = "Code fragments F1–F9 from the project brief";
+    pathEl.textContent = "Code fragments F1–F9";
     el.className = "language-cpp";
     el.innerHTML = window.hljs ? hljs.highlight(FRAGMENTS, { language: "cpp" }).value : esc(FRAGMENTS);
     return;
