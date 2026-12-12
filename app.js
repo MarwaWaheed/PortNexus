@@ -105,7 +105,6 @@ function renderSide() {
 
 function selectTask(id) {
   currentTask = allTasks.find((x) => x.id === id) || allTasks[0];
-  if (currentTask.caseRef.noCode && currentTab === "output") currentTab = "explain";
   document.querySelectorAll(".side-item").forEach((b) => b.classList.toggle("active", b.dataset.task === currentTask.id));
   renderTask();
 }
@@ -117,7 +116,6 @@ function renderTask() {
   document.getElementById("ex-case").style.color = c.color;
   document.getElementById("ex-title").textContent = task.title;
 
-  document.querySelector('.tab[data-tab="output"]').hidden = !!c.noCode;
   document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === currentTab));
 
   const explain = document.getElementById("explain-view");
@@ -135,7 +133,8 @@ function renderTask() {
       </div>
       <div class="box out"><h4><span class="ic">📤</span>${t("hOutput")}</h4><p>${esc(tx(task.output))}</p></div>
       <div class="box wide"><h4><span class="ic">⚙️</span>${t("hApproach")}</h4><div class="chips">${task.approaches.map((a) => `<span class="chip">${esc(a)}</span>`).join("")}</div></div>
-      <div class="box find wide"><h4><span class="ic">🏆</span>${t("hFinding")}</h4><p>${esc(tx(task.finding))}</p></div>`;
+      <div class="box find wide"><h4><span class="ic">🏆</span>${t("hFinding")}</h4><p>${esc(tx(task.finding))}</p>
+        ${task.docFile ? `<a class="doc-link" href="${encodeURI(task.docFile)}" target="_blank" rel="noopener">📄 ${t("fullReport")}</a>` : ""}</div>`;
     explain.style.animation = "none"; void explain.offsetWidth; explain.style.animation = "";
   } else {
     showCode();
@@ -154,15 +153,17 @@ async function showCode() {
   const pathEl = document.getElementById("ex-path");
   const task = currentTask;
 
-  if (task.caseRef.noCode) {
-    pathEl.textContent = "Case 4: code fragments F1–F9 from the project brief";
+  if (currentTab === "code" && task.codeFile === "fragments") {
+    pathEl.textContent = "Code fragments F1–F9 from the project brief";
     el.className = "language-cpp";
     el.innerHTML = window.hljs ? hljs.highlight(FRAGMENTS, { language: "cpp" }).value : esc(FRAGMENTS);
     return;
   }
 
   const [ci, ti] = task.id.split(".");
-  const url = currentTab === "code" ? `Case ${ci}/Task ${ti}/main.cpp` : `outputs/case${ci}-task${ti}.txt`;
+  const url = currentTab === "code"
+    ? task.codeFile || `Case ${ci}/Task ${ti}/main.cpp`
+    : task.outFile || `outputs/case${ci}-task${ti}.txt`;
   pathEl.textContent = url;
   el.textContent = "Loading…";
   try {

@@ -368,3 +368,5 @@ body.ar .ship-name { transform-box: fill-box; transform-origin: center; transfor
 @media (max-width: 980px) {
   .case-hero { grid-template-columns: 1fr; }
 }
+.doc-link { display: inline-block; margin-top: .8rem; font-weight: 700; font-size: .9rem; color: #2a7d4f; border-bottom: 2px solid currentColor; }
+.doc-link:hover { color: #1d5c39; }

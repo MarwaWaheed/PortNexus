@@ -1,15 +1,17 @@
 # Compiled binaries
 *.exe
+*.obj
 *.o
 *.out
+*.pdb
 
-# Editor settings
-.vscode/
+# Editor / tools
+.vs/
+.claude/
+node_modules/
 
 # Original photos (copies live in assets/team/)
 /*.jpeg
 
-.claude/
-
 # Vercel
-.vercel
+.vercel/
