@@ -1,5 +1,7 @@
 # ⚓ PortNexus — Automated Container Terminal
 
+🌐 **Live website: [portnexus-reio.vercel.app](https://portnexus-reio.vercel.app/)**
+
 PortNexus is a simulated smart container port where every daily operation becomes an algorithm problem. Ships have to be scheduled, cargo has to be loaded for maximum value, cranes have to move container stacks safely, and the port's own software has to be audited for slow or broken code.
 
 For each problem I implemented at least two different algorithms in C++, measured them (comparisons, operations and running time), analyzed their time complexity mathematically, and picked the best approach. The project also includes an animated, bilingual (English / Arabic) website that explains every problem in plain language and shows the code and real program output.
@@ -69,15 +71,9 @@ g++ -O2 -std=c++17 -o main "Case 1/Task 1/main.cpp"
 ./main
 ```
 
-## Run the website locally
+## Live website
 
-The site is plain HTML, CSS and JavaScript with no build step:
-
-```bash
-python -m http.server 8000
-```
-
-Then open http://localhost:8000.
+🌐 **[portnexus-reio.vercel.app](https://portnexus-reio.vercel.app/)**
 
 ## Built with
 
