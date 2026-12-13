@@ -186,6 +186,60 @@ Manifest adaptiveSort(Manifest a, Counter& cmp) {
     return std::move(runs.front());
 }
 
+// Hybrid merge sort: ranges of at most `threshold` vessels are finished with
+// insertion sort, larger ranges are split and merged. threshold = 1 is plain merge sort.
+void hybridRange(Manifest& a, Manifest& buf, int lo, int hi, int threshold, Counter& cmp) {
+    if (hi - lo + 1 <= threshold) {
+        for (int i = lo + 1; i <= hi; ++i) {
+            Vessel vessel = a[i];
+            int j = i;
+            while (j > lo && cmp(a[j - 1], vessel) < 0) { a[j] = a[j - 1]; --j; }
+            a[j] = vessel;
+        }
+        return;
+    }
+    int mid = lo + (hi - lo) / 2;
+    hybridRange(a, buf, lo, mid, threshold, cmp);
+    hybridRange(a, buf, mid + 1, hi, threshold, cmp);
+    if (cmp(a[mid], a[mid + 1]) >= 0) return;  // adaptive check: halves already in order
+    int i = lo, j = mid + 1, k = lo;
+    while (i <= mid && j <= hi) buf[k++] = cmp(a[i], a[j]) >= 0 ? a[i++] : a[j++];
+    while (i <= mid) buf[k++] = a[i++];
+    while (j <= hi) buf[k++] = a[j++];
+    for (int t = lo; t <= hi; ++t) a[t] = buf[t];
+}
+
+Manifest hybridSort(Manifest a, Counter& cmp, int threshold) {
+    if (a.size() < 2) return a;
+    Manifest buf(a.size());
+    hybridRange(a, buf, 0, static_cast<int>(a.size()) - 1, threshold, cmp);
+    return a;
+}
+
+void thresholdExperiment(const std::string& label, const Manifest& input) {
+    std::cout << "\nHybrid threshold: " << label << " (n = " << input.size() << ")\n"
+              << "threshold,comparisons,median_ms\n";
+    for (int threshold : {1, 4, 8, 16, 24, 32, 48, 64, 128}) {
+        Counter cmp;
+        std::vector<double> times;
+        Manifest result;
+        for (int rep = 0; rep < 11; ++rep) {
+            Counter c;
+            harness::Timer timer;
+            result = hybridSort(input, c, threshold);
+            times.push_back(timer.ms());
+            cmp = c;
+        }
+        std::sort(times.begin(), times.end());
+        Counter check;
+        bool sorted = std::is_sorted(result.begin(), result.end(),
+            [&check](const Vessel& x, const Vessel& y) { return check(x, y) > 0; });
+        harness::check(sorted, label + ": hybrid threshold " + std::to_string(threshold) + " sorts correctly");
+        std::cout << threshold << ',' << cmp.comparisons << ','
+                  << std::fixed << std::setprecision(3) << times[times.size() / 2] << '\n';
+    }
+}
+
 Manifest makeManifest(const std::vector<int>& ratios) {
     Manifest a;
     for (std::size_t i = 0; i < ratios.size(); ++i) {
@@ -254,6 +308,22 @@ int main() {
     experiment("Random", makeManifest(random));
     experiment("Two vessels out of place", makeManifest(nearly));
     experiment("Reverse", makeManifest(reverse));
+
+    // Hybrid threshold tuning on a large manifest.
+    std::mt19937 big(2011);
+    std::uniform_int_distribution<int> penalty(1, 1000000), tons(1, 1000);
+    Manifest large(100000);
+    for (std::size_t i = 0; i < large.size(); ++i)
+        large[i] = {"V" + std::to_string(i + 1), penalty(big), tons(big)};
+    thresholdExperiment("random", large);
+
+    Counter ordering;
+    Manifest nearlyLarge = large;
+    std::sort(nearlyLarge.begin(), nearlyLarge.end(),
+              [&ordering](const Vessel& x, const Vessel& y) { return ordering(x, y) > 0; });
+    std::uniform_int_distribution<int> pos(0, static_cast<int>(nearlyLarge.size()) - 1);
+    for (int s = 0; s < 50; ++s) std::swap(nearlyLarge[pos(big)], nearlyLarge[pos(big)]);
+    thresholdExperiment("nearly sorted, 50 swaps", nearlyLarge);
 
     return harness::summary();
 }

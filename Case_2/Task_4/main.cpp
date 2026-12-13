@@ -145,6 +145,17 @@ int randomInRange(std::uint32_t& state, int low, int high) {
     return low + static_cast<int>(state % (high - low + 1));
 }
 
+// Gap buckets used for the distribution plots: 0, (0,5], (5,10], (10,20], (20,30], >30 percent.
+const char* const kBuckets[] = {"0", "0-5", "5-10", "10-20", "20-30", ">30"};
+int bucketOf(double gap) {
+    if (gap <= 1e-9) return 0;
+    if (gap <= 5) return 1;
+    if (gap <= 10) return 2;
+    if (gap <= 20) return 3;
+    if (gap <= 30) return 4;
+    return 5;
+}
+
 int main() {
     std::cout << std::fixed << std::setprecision(2);
 
@@ -163,6 +174,7 @@ int main() {
     long double sumGreedy = 0, sumOptimum = 0, sumBound = 0;
     long double sumGreedyGap = 0, sumBoundExcess = 0;
     long double maxGreedyGap = 0, maxBoundExcess = 0;
+    int greedyBuckets[6] = {}, boundBuckets[6] = {};
 
     for (int trial = 0; trial < trials; ++trial) {
         int w1 = randomInRange(seed, 15, 45);
@@ -200,6 +212,8 @@ int main() {
             sumBoundExcess += boundExcess;
             maxGreedyGap = std::max(maxGreedyGap, greedyGap);
             maxBoundExcess = std::max(maxBoundExcess, boundExcess);
+            ++greedyBuckets[bucketOf(static_cast<double>(greedyGap))];
+            ++boundBuckets[bucketOf(static_cast<double>(boundExcess))];
         }
     }
 
@@ -213,6 +227,10 @@ int main() {
               << "\nMaximum greedy gap: " << maxGreedyGap << '%'
               << "\nAverage bound excess: " << sumBoundExcess / trials << '%'
               << "\nMaximum bound excess: " << maxBoundExcess << "%\n";
+
+    std::cout << "\ngap_bucket,greedy_below_optimum,bound_above_optimum\n";
+    for (int b = 0; b < 6; ++b)
+        std::cout << kBuckets[b] << ',' << greedyBuckets[b] << ',' << boundBuckets[b] << '\n';
 
     return harness::summary();
 }

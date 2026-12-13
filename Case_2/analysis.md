@@ -46,6 +46,19 @@ Version 2 counts 17 prefix-search comparisons per subset (⌈log₂(m+1)⌉) plu
 
 Fallback: discard whole containers exceeding capacity, take the all-fractional relaxation, and split into two candidate plans if its final partial item is a container. The first keeps the fully selected cargo and fills with unused bulk. The second takes that split container whole and fills with bulk. If F is the full contribution and P the fractional contribution, the candidates are worth at least F and P respectively. Their maximum is at least (F+P)/2, hence at least half the true optimum. The fallback costs O((k+m)log(k+m)) and sacrifices exact optimality. A fractional plan that splits only bulk is already feasible and optimal.
 
+**Measured scaling** (`outputs/case2-task2.txt`). The C++ program runs both versions on m = 10,000 random bulk lots and k = 4 … 14 containers. The capacity is set so that every subset fits, which means 2ᵏ leaves. Both versions return the same optimum at every k.
+
+| k | Subsets | V1 lot visits | V2 search comparisons | V1 time (ms) | V2 time (ms) | Speedup |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 4 | 16 | 160,000 | 212 | 0.45 | 0.005 | ≈ 90× |
+| 8 | 256 | 2,560,000 | 3,464 | 7.51 | 0.012 | ≈ 630× |
+| 12 | 4,096 | 40,960,000 | 55,319 | 111.9 | 0.146 | ≈ 770× |
+| 14 | 16,384 | 163,840,000 | 219,028 | 449.9 | 0.533 | ≈ 840× |
+
+V2 makes about 13.4 comparisons per subset, close to log₂(10,002) ≈ 13.3. V1 makes exactly m = 10,000 visits per subset. Both times quadruple every time k grows by 2, which confirms the 2ᵏ factor. The prefix sums remove the m factor but not the exponential one, as derived above.
+
+![Hybrid search scaling](../plots/task-2-2-scaling.svg)
+
 **Pseudocode**
 
 ```text
@@ -71,6 +84,14 @@ With capacity 50 and items (10,60), (20,100), (30,120), ratio greedy produces th
 
 In the reproducible 500-instance experiment, n=12, weight 1–30, value 1–100, capacity 20–100, seed 2026. Exhaustive search checks 4,096 subsets per trial. Greedy hit the optimum 307 times (61.40%). The mean relative gap was 1.72% and the maximum 31.25% (trial 407, W=23, greedy 99, optimum 144). The gap is 100(OPT−greedy)/OPT, with zero assigned when both values are zero. For moderately bounded integer W, a one-dimensional DP updates capacities in descending order in O(nW) time and O(W) storage. Exhaustive scanning of bit masks takes Θ(n2ⁿ).
 
+| Optimality gap | 0% (optimal) | 0–5% | 5–10% | 10–20% | 20–30% | > 30% |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Instances (of 500) | 307 | 134 | 39 | 17 | 2 | 1 |
+
+Most failures are small. 88.2% of instances are within 5% of the optimum. The tail is still real: 20 instances lose more than 10%, and one loses 31%. Ratio-greedy is therefore a reasonable quick estimate, but it is not a safe loading plan.
+
+![Distribution of the greedy gap](../plots/task-2-3-gap-distribution.svg)
+
 ## 2.4 — Dual-feeder dispatch
 
 For each container, assignment DFS branches to the dock, Barge 1, or Barge 2. Cut any placement whose weight exceeds that barge’s spare capacity. This takes O(3ⁿ) time and O(n) stack space. Sequential ratio greedy sorts once and makes two passes in O(n log n) overall. A pooled fractional knapsack with capacity W₁+W₂ is an upper bound because it relaxes both indivisibility and the requirement to fit on individual barges.
@@ -79,11 +100,20 @@ With capacities 6 and 4 and items (4,12),(6,15),(4,8), sequential greedy gets 20
 
 | 200 trials, n=12, seed 2406 | Mean value | Equality with exact optimum |
 | --- | ---: | ---: |
-| Sequential greedy | 428.00 | 65/200 |
+| Sequential greedy | 427.99 | 65/200 |
 | Exhaustive | 446.60 | 200/200 |
 | Pooled fractional bound | 459.64 | 15/200 |
 
 The random weights were 1–20, values 1–100 and barge capacities 15–45. Mean/worst greedy gaps were 4.21%/25.50% and mean/worst bound excesses 3.10%/17.04%, relative to the exact solution per trial.
+
+| Distance from the exact optimum | 0% | 0–5% | 5–10% | 10–20% | 20–30% | > 30% |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Sequential greedy below the optimum | 65 | 63 | 52 | 17 | 3 | 0 |
+| W₁+W₂ fractional bound above the optimum | 15 | 144 | 38 | 3 | 0 | 0 |
+
+**Tightness of the W₁+W₂ bound.** The bound is exact in 15 of 200 trials, and within 5% in 159 of 200 (79.5%). It never exceeds the optimum by more than 17.04%. It is looser than it looks on paper for two reasons. It may split one container, which removes indivisibility. It also pools the two holds, which removes the per-barge capacity limit, as the 6-versus-9 example shows. Sequential greedy is spread much wider, and 20 trials lose more than 10%. Its main weakness is that Barge 1 takes the best-ratio containers without regard to what fits Barge 2.
+
+![Dual-barge gap distribution](../plots/task-2-4-gap-distribution.svg)
 
 ## Hand trace — W=100 tons
 

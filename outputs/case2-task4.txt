@@ -19,3 +19,11 @@ Average greedy gap: 4.21%
 Maximum greedy gap: 25.50%
 Average bound excess: 3.10%
 Maximum bound excess: 17.04%
+
+gap_bucket,greedy_below_optimum,bound_above_optimum
+0,65,15
+0-5,63,144
+5-10,52,38
+10-20,17,3
+20-30,3,0
+>30,0,0

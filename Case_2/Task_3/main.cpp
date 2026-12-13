@@ -68,6 +68,17 @@ int randomInRange(std::uint32_t& state, int low, int high) {
     return low + static_cast<int>(state % (high - low + 1));
 }
 
+// Gap buckets used for the distribution plots: 0, (0,5], (5,10], (10,20], (20,30], >30 percent.
+const char* const kBuckets[] = {"0", "0-5", "5-10", "10-20", "20-30", ">30"};
+int bucketOf(double gap) {
+    if (gap <= 1e-9) return 0;
+    if (gap <= 5) return 1;
+    if (gap <= 10) return 2;
+    if (gap <= 20) return 3;
+    if (gap <= 30) return 4;
+    return 5;
+}
+
 int main() {
     const std::vector<Container> example = {
         {10, 60, 1},
@@ -90,6 +101,7 @@ int main() {
     int worstCapacity = 0;
     int worstGreedy = 0;
     int worstOptimum = 0;
+    int buckets[6] = {};
 
     for (int trial = 1; trial <= trials; ++trial) {
         int capacity = randomInRange(seed, 20, 100);
@@ -115,6 +127,7 @@ int main() {
             gap = 100.0 * (optimum - greedy) / optimum;
         }
         gapSum += gap;
+        ++buckets[bucketOf(gap)];
 
         if (gap > maxGap) {
             maxGap = gap;
@@ -136,6 +149,9 @@ int main() {
               << " | W = " << worstCapacity
               << " | greedy = " << worstGreedy
               << " | optimum = " << worstOptimum << '\n';
+
+    std::cout << "\ngap_bucket,instances\n";
+    for (int b = 0; b < 6; ++b) std::cout << kBuckets[b] << ',' << buckets[b] << '\n';
 
     return harness::summary();
 }

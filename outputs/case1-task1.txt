@@ -1,56 +1,80 @@
 
 Small sorted (N = 4)
- Insertion           3 comparisons  0.002 ms  OK
- Selection           6 comparisons  0.002 ms  OK
-     Merge           4 comparisons  0.012 ms  OK
-     Quick           7 comparisons  0.006 ms  OK
-  Adaptive           3 comparisons  0.001 ms  OK
+ Insertion           3 comparisons  0.001 ms  OK
+ Selection           6 comparisons  0.003 ms  OK
+     Merge           4 comparisons  0.006 ms  OK
+     Quick           7 comparisons  0.005 ms  OK
+  Adaptive           3 comparisons  0.000 ms  OK
 
 Small mixed (N = 4)
- Insertion           5 comparisons  0.001 ms  OK
- Selection           6 comparisons  0.001 ms  OK
-     Merge           5 comparisons  0.003 ms  OK
-     Quick           7 comparisons  0.005 ms  OK
-  Adaptive           6 comparisons  0.003 ms  OK
+ Insertion           5 comparisons  0.000 ms  OK
+ Selection           6 comparisons  0.000 ms  OK
+     Merge           5 comparisons  0.001 ms  OK
+     Quick           7 comparisons  0.002 ms  OK
+  Adaptive           6 comparisons  0.001 ms  OK
 
 Small reverse (N = 4)
- Insertion           6 comparisons  0.001 ms  OK
+ Insertion           6 comparisons  0.000 ms  OK
  Selection           6 comparisons  0.000 ms  OK
-     Merge           4 comparisons  0.002 ms  OK
-     Quick           7 comparisons  0.004 ms  OK
-  Adaptive           7 comparisons  0.003 ms  OK
+     Merge           4 comparisons  0.001 ms  OK
+     Quick           7 comparisons  0.002 ms  OK
+  Adaptive           7 comparisons  0.001 ms  OK
 
 Equal ratios (N = 5)
- Insertion           4 comparisons  0.001 ms  OK
- Selection          10 comparisons  0.001 ms  OK
-     Merge           5 comparisons  0.004 ms  OK
-     Quick           7 comparisons  0.004 ms  OK
-  Adaptive           4 comparisons  0.001 ms  OK
+ Insertion           4 comparisons  0.000 ms  OK
+ Selection          10 comparisons  0.000 ms  OK
+     Merge           5 comparisons  0.002 ms  OK
+     Quick           7 comparisons  0.002 ms  OK
+  Adaptive           4 comparisons  0.000 ms  OK
 
 Sorted (N = 1000)
- Insertion         999 comparisons  0.035 ms  OK
- Selection      499500 comparisons  7.328 ms  OK
-     Merge        4932 comparisons  1.031 ms  OK
-     Quick       10216 comparisons  0.306 ms  OK
-  Adaptive         999 comparisons  0.041 ms  OK
+ Insertion         999 comparisons  0.014 ms  OK
+ Selection      499500 comparisons  2.702 ms  OK
+     Merge        4932 comparisons  0.370 ms  OK
+     Quick       10216 comparisons  0.126 ms  OK
+  Adaptive         999 comparisons  0.015 ms  OK
 
 Random (N = 1000)
- Insertion      253104 comparisons  4.346 ms  OK
- Selection      499500 comparisons  7.078 ms  OK
-     Merge        8725 comparisons  1.011 ms  OK
-     Quick       10418 comparisons  0.682 ms  OK
-  Adaptive        9227 comparisons  0.946 ms  OK
+ Insertion      253104 comparisons  1.520 ms  OK
+ Selection      499500 comparisons  2.717 ms  OK
+     Merge        8725 comparisons  0.406 ms  OK
+     Quick       10418 comparisons  0.173 ms  OK
+  Adaptive        9227 comparisons  0.309 ms  OK
 
 Two vessels out of place (N = 1000)
- Insertion        2994 comparisons  0.093 ms  OK
- Selection      499500 comparisons  7.445 ms  OK
-     Merge        5930 comparisons  0.924 ms  OK
-     Quick       10216 comparisons  0.335 ms  OK
-  Adaptive        1998 comparisons  0.205 ms  OK
+ Insertion        2994 comparisons  0.034 ms  OK
+ Selection      499500 comparisons  2.912 ms  OK
+     Merge        5930 comparisons  0.344 ms  OK
+     Quick       10216 comparisons  0.144 ms  OK
+  Adaptive        1998 comparisons  0.089 ms  OK
 
 Reverse (N = 1000)
- Insertion      499500 comparisons  5.919 ms  OK
- Selection      499500 comparisons  7.309 ms  OK
-     Merge        5044 comparisons  0.850 ms  OK
-     Quick       10370 comparisons  0.319 ms  OK
-  Adaptive        5931 comparisons  0.818 ms  OK
+ Insertion      499500 comparisons  2.196 ms  OK
+ Selection      499500 comparisons  2.798 ms  OK
+     Merge        5044 comparisons  0.299 ms  OK
+     Quick       10370 comparisons  0.127 ms  OK
+  Adaptive        5931 comparisons  0.333 ms  OK
+
+Hybrid threshold: random (n = 100000)
+threshold,comparisons,median_ms
+1,1594839,29.960
+4,1566585,29.072
+8,1573830,28.211
+16,1647773,27.326
+24,1770346,27.771
+32,1865965,26.879
+48,1952973,27.200
+64,2386208,28.137
+128,3507290,31.446
+
+Hybrid threshold: nearly sorted, 50 swaps (n = 100000)
+threshold,comparisons,median_ms
+1,746853,11.398
+4,746778,12.301
+8,746716,12.402
+16,746555,12.335
+24,746441,12.187
+32,746253,12.252
+48,746178,12.047
+64,745559,12.146
+128,743947,11.991

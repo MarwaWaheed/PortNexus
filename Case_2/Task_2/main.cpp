@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <iomanip>
 #include <iostream>
+#include <random>
 #include <string>
 #include <vector>
 
@@ -67,6 +68,21 @@ struct BulkPrefixes {
         return value[j] + (spaceForNext / bulk[j].weight) * bulk[j].value;
     }
 };
+
+// Same prefix fill, but counts the comparisons of the binary search.
+long double fillPrefixCounted(const std::vector<Cargo>& bulk,
+                              const BulkPrefixes& p, long double remaining,
+                              std::uint64_t& comparisons) {
+    std::size_t lo = 0, hi = p.weight.size();  // first index with weight > remaining
+    while (lo < hi) {
+        std::size_t mid = lo + (hi - lo) / 2;
+        ++comparisons;
+        if (p.weight[mid] <= remaining) lo = mid + 1; else hi = mid;
+    }
+    std::size_t j = lo - 1;
+    if (j == bulk.size()) return p.value[j];
+    return p.value[j] + ((remaining - p.weight[j]) / bulk[j].weight) * bulk[j].value;
+}
 
 template <typename FillBulk>
 Solution solveExact(const std::vector<Cargo>& containers,
@@ -166,6 +182,51 @@ int main() {
     harness::check(naive.containerMask == optimized.containerMask &&
                    std::fabs(static_cast<double>(naive.totalValue - optimized.totalValue)) < 1e-9,
                    "naive and prefix-sum versions find the same optimum");
+
+    // Scaling benchmark: every subset fits, so both versions visit 2^k leaves.
+    std::cout << "\nScaling benchmark (m = 10000 bulk lots, all subsets fit)\n"
+              << "k,subsets,naive_lot_visits,prefix_comparisons,naive_ms,prefix_ms,same_value\n";
+    std::mt19937 rng(2202);
+    std::uniform_int_distribution<int> w(1, 50), v(1, 500);
+    const int m = 10000;
+    std::vector<Cargo> lots;
+    long double bulkWeight = 0;
+    for (int i = 0; i < m; ++i) {
+        lots.push_back({"L" + std::to_string(i), static_cast<long double>(w(rng)),
+                        static_cast<long double>(v(rng))});
+        bulkWeight += lots.back().weight;
+    }
+    sortByRatio(lots);
+    BulkPrefixes lotPrefixes(lots);
+    for (int k : {4, 6, 8, 10, 12, 14}) {
+        std::vector<Cargo> boxes;
+        long double boxWeight = 0;
+        for (int i = 0; i < k; ++i) {
+            boxes.push_back({"C" + std::to_string(i), static_cast<long double>(w(rng)),
+                             static_cast<long double>(v(rng) * 3)});
+            boxWeight += boxes.back().weight;
+        }
+        long double cap = boxWeight + bulkWeight / 2;
+
+        std::uint64_t lotVisits = 0, comparisons = 0;
+        harness::Timer t1;
+        Solution a = solveExact(boxes, cap, [&](long double r) {
+            lotVisits += lots.size();
+            return fillNaive(lots, r);
+        });
+        double naiveMs = t1.ms();
+        harness::Timer t2;
+        Solution b = solveExact(boxes, cap, [&](long double r) {
+            return fillPrefixCounted(lots, lotPrefixes, r, comparisons);
+        });
+        double prefixMs = t2.ms();
+        bool same = std::fabs(static_cast<double>(a.totalValue - b.totalValue)) < 1e-6;
+        harness::check(same && a.validSubsets == (std::uint64_t{1} << k),
+                       "scaling run k = " + std::to_string(k) + ": both versions agree");
+        std::cout << std::setprecision(3) << k << ',' << a.validSubsets << ',' << lotVisits << ','
+                  << comparisons << ',' << naiveMs << ',' << prefixMs << ','
+                  << (same ? "yes" : "no") << '\n';
+    }
 
     return harness::summary();
 }

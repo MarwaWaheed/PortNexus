@@ -16,3 +16,12 @@ Bulk loading:
   Wheat: 5.00 weight units
   Crude oil: 4.00 weight units
 Total value: 97.00
+
+Scaling benchmark (m = 10000 bulk lots, all subsets fit)
+k,subsets,naive_lot_visits,prefix_comparisons,naive_ms,prefix_ms,same_value
+4,16,160000,212,0.448,0.005,yes
+6,64,640000,854,1.894,0.004,yes
+8,256,2560000,3464,7.505,0.012,yes
+10,1024,10240000,13860,28.599,0.047,yes
+12,4096,40960000,55319,111.902,0.146,yes
+14,16384,163840000,219028,449.892,0.533,yes

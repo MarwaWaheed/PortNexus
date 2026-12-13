@@ -8,3 +8,11 @@ Optimal hit rate: 61.40%
 Average gap: 1.72%
 Maximum gap: 31.25%
 Worst trial: 407 | W = 23 | greedy = 99 | optimum = 144
+
+gap_bucket,instances
+0,307
+0-5,134
+5-10,39
+10-20,17
+20-30,2
+>30,1

@@ -39,6 +39,32 @@ With at most k misplaced vessels there are at most 2k+1 runs, so there are ⌈lo
 
 ![Comparisons to sort 1,000 vessels](../plots/task-1-1-comparisons.svg)
 
+**Hybrid threshold.** A second way to optimize uses a hybrid merge sort. Any range of at most T vessels is finished with insertion sort, and larger ranges are split and merged. Before each merge, one adaptive check tests whether the last vessel of the left half already outranks the first vessel of the right half. If it does, the merge is skipped.
+
+```text
+HYBRID-SORT(A, lo, hi, T)
+    if hi − lo + 1 ≤ T: INSERTION-SORT(A, lo, hi); return
+    mid ← ⌊(lo + hi)/2⌋
+    HYBRID-SORT(A, lo, mid, T);  HYBRID-SORT(A, mid+1, hi, T)
+    if A[mid] ≥ A[mid+1] by ratio: return       // adaptive check: halves already in order
+    MERGE(A, lo, mid, hi)
+```
+
+*Complexity.* There are n/T leaves. Each leaf costs at most T(T−1)/2 comparisons, so the leaves cost O(nT) in total. The merge levels above them cost O(n log(n/T)). The total is O(nT + n log(n/T)), which equals Θ(n log n) for any constant T. The threshold only changes the constant. Insertion sort has no recursion or buffer copies, so it wins on small ranges even though it makes more comparisons. The skip check makes the hybrid adaptive. For an already sorted input, every merge is skipped and each leaf needs only T−1 comparisons, so the total drops to O(n).
+
+*Measured on 100,000 random vessels* (`outputs/case1-task1.txt`, median of 11 runs):
+
+| Threshold T | 1 (plain merge) | 4 | 8 | 16 | 24 | **32** | 48 | 64 | 128 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Comparisons (millions) | 1.59 | 1.57 | 1.57 | 1.65 | 1.77 | 1.87 | 1.95 | 2.39 | 3.51 |
+| Time (ms) | 30.0 | 29.1 | 28.2 | 27.3 | 27.8 | **26.9** | 27.2 | 28.1 | 31.4 |
+
+Comparisons are lowest at T = 4–8, but time is lowest at T = 16–48, with the best value at T = 32. That is about 10% faster than plain merge sort, because insertion sort's extra comparisons are cheaper than recursion and copying. Beyond T ≈ 64 the quadratic leaves dominate and both curves rise. **We choose T = 32**, the same order as the cutoffs used by production library sorts.
+
+With 50 random swaps on a sorted manifest, the skip check cuts comparisons to about 747,000, under half the random-input count. Every T gives about 12 ms, because most merges are skipped. For a nearly sorted schedule the run detection of natural merge sort (above) remains the stronger tool. The threshold tunes the constant factor on unordered input.
+
+![Hybrid merge sort threshold](../plots/task-1-1-hybrid-threshold.svg)
+
 ## 1.2 — Duplicate BIC records
 
 Brute force checks (i,j) for every i<j, returning immediately on equal codes. Its worst case is a duplicate-free input: sum over i=0,…,n−2 of sum over j=i+1,…,n−1 of 1 equals (n−1)+(n−2)+⋯+1=n(n−1)/2. Sort-then-scan sorts a copy and compares neighbors until a duplicate appears. Its scan uses at most n−1 comparisons and total time is O(n log n). Brute force costs Θ(n²) in the worst case and remains practical for small inputs, especially if an early pair matches.

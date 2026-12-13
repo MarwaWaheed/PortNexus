@@ -269,7 +269,97 @@ def plot_4_3():
     save(fig, "task-4-3-benchmark.svg", "Source: outputs/case4-task3.txt (g++ -O2)")
 
 
+# ---------------------------------------------------------------- 1.1 hybrid
+def plot_1_1_hybrid():
+    text = read("case1-task1.txt")
+    rows = table(text[text.index("Hybrid threshold: random"):], "threshold,comparisons")
+    t = [int(r["threshold"]) for r in rows]
+    comps = [int(r["comparisons"]) / 1e6 for r in rows]
+    ms = [float(r["median_ms"]) for r in rows]
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 3.8))
+    a1.plot(t, comps, color=S1, marker="o", markersize=5)
+    a1.set_xscale("log", base=2)
+    a1.set_xticks(t, [str(x) for x in t])
+    a1.set_xlabel("Insertion-sort threshold T (1 = plain merge sort)")
+    a1.set_ylabel("Comparisons (millions)")
+    a1.set_title("Comparisons", fontsize=10)
+    best = min(range(len(ms)), key=ms.__getitem__)
+    a2.plot(t, ms, color=S2, marker="o", markersize=5)
+    a2.scatter([t[best]], [ms[best]], s=90, facecolors="none", edgecolors=INK, zorder=3)
+    end_label(a2, t[best], ms[best], f"fastest: T = {t[best]}, {ms[best]:.1f} ms", S2, dy=18)
+    a2.set_xscale("log", base=2)
+    a2.set_xticks(t, [str(x) for x in t])
+    a2.set_xlabel("Insertion-sort threshold T")
+    a2.set_ylabel("Median time (ms)")
+    a2.set_title("Running time", fontsize=10)
+    fig.suptitle("Task 1.1 · Hybrid merge sort threshold, 100,000 random vessels",
+                 x=0.01, ha="left", fontweight="bold", color=INK)
+    save(fig, "task-1-1-hybrid-threshold.svg", "Source: outputs/case1-task1.txt (g++ -O2, median of 11 runs)")
+
+
+# ---------------------------------------------------------------- 2.2
+def plot_2_2():
+    rows = table(read("case2-task2.txt"), "k,subsets")
+    k = [int(r["k"]) for r in rows]
+    naive = [float(r["naive_ms"]) for r in rows]
+    pref = [float(r["prefix_ms"]) for r in rows]
+    fig, ax = plt.subplots(figsize=(8, 4.2))
+    ax.plot(k, naive, color=S1, marker="o", markersize=6)
+    ax.plot(k, pref, color=S2, marker="o", markersize=6)
+    ax.set_yscale("log")
+    end_label(ax, k[-1], naive[-1], f"V1 scan  O(2ᵏ·m)  {naive[-1]:,.0f} ms", S1)
+    end_label(ax, k[-1], pref[-1], f"V2 prefix + binary search  O(2ᵏ·log m)  {pref[-1]:.2f} ms", S2)
+    ax.set_xlim(3, 24)
+    ax.set_xticks(k)
+    ax.set_xlabel("Number of indivisible containers k")
+    ax.set_ylabel("Time (ms, log scale)")
+    ax.set_title("Task 2.2 · Hybrid exact search, m = 10,000 bulk lots")
+    save(fig, "task-2-2-scaling.svg", "Source: outputs/case2-task2.txt (g++ -O2); every subset fits, so 2ᵏ leaves")
+
+
+# ---------------------------------------------------------------- 2.3
+def plot_2_3():
+    rows = table(read("case2-task3.txt"), "gap_bucket,instances")
+    labels = [r["gap_bucket"] for r in rows]
+    counts = [int(r["instances"]) for r in rows]
+    fig, ax = plt.subplots(figsize=(8, 4))
+    bars = ax.bar(labels, counts, color=[S3] + [S1] * (len(counts) - 1), width=0.6)
+    for b, c in zip(bars, counts):
+        ax.text(b.get_x() + b.get_width() / 2, c + 4, f"{c}", ha="center", fontsize=9, color=INK)
+    ax.set_ylim(0, max(counts) * 1.12)
+    ax.grid(axis="x", visible=False)
+    ax.set_xlabel("Optimality gap of ratio-greedy (%)")
+    ax.set_ylabel("Instances (of 500)")
+    ax.set_title("Task 2.3 · Ratio-greedy vs exhaustive 0/1 optimum, n = 12")
+    save(fig, "task-2-3-gap-distribution.svg", "Source: outputs/case2-task3.txt (seed 2026); green = greedy found the optimum")
+
+
+# ---------------------------------------------------------------- 2.4
+def plot_2_4():
+    rows = table(read("case2-task4.txt"), "gap_bucket,greedy_below_optimum")
+    labels = [r["gap_bucket"] for r in rows]
+    g = [int(r["greedy_below_optimum"]) for r in rows]
+    b = [int(r["bound_above_optimum"]) for r in rows]
+    x = range(len(labels))
+    fig, ax = plt.subplots(figsize=(8, 4))
+    w = 0.38
+    b1 = ax.bar([i - w / 2 for i in x], g, w, color=S1, label="Sequential greedy below the 3ⁿ optimum")
+    b2 = ax.bar([i + w / 2 for i in x], b, w, color=S2, label="W1 + W2 fractional bound above the optimum")
+    for bars in (b1, b2):
+        for bar in bars:
+            ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 2,
+                    f"{int(bar.get_height())}", ha="center", fontsize=8, color=INK)
+    ax.set_xticks(list(x), labels)
+    ax.set_ylim(0, max(g + b) * 1.12)
+    ax.grid(axis="x", visible=False)
+    ax.legend(frameon=False, fontsize=9)
+    ax.set_xlabel("Relative distance from the exact optimum (%)")
+    ax.set_ylabel("Instances (of 200)")
+    ax.set_title("Task 2.4 · Dual-barge dispatch: heuristic gap and bound tightness")
+    save(fig, "task-2-4-gap-distribution.svg", "Source: outputs/case2-task4.txt (seed 2406, n = 12)")
+
+
 if __name__ == "__main__":
     PLOTS.mkdir(exist_ok=True)
-    for fn in (plot_1_1, plot_1_2, plot_1_3, plot_1_4, plot_3_1, plot_3_3, plot_3_4, plot_4_3):
+    for fn in (plot_1_1, plot_1_1_hybrid, plot_1_2, plot_1_3, plot_1_4, plot_2_2, plot_2_3, plot_2_4, plot_3_1, plot_3_3, plot_3_4, plot_4_3):
         fn()
