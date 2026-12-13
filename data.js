@@ -389,8 +389,8 @@ const CASES = [
           ar: "عدد الطرق، عدد الاستدعاءات، ووقت الحل العادي مقابل الحل بالـ DP (بالميكرو ثانية).",
         },
         finding: {
-          en: "For n = 40, naive recursion makes 204,668,309 calls and takes about 119,000 µs. The DP version takes 0.012 µs, millions of times faster.",
-          ar: "عند n = 40، الـ Recursion العادي عمل 204,668,309 استدعاء وأخد حوالي 119,000 ميكرو ثانية. نسخة الـ DP أخدت 0.012 ميكرو ثانية، يعني أسرع بملايين المرات.",
+          en: "The recursion tree for n = 6 has 15 calls, and R(4), R(3) and R(2) are recomputed 2, 3 and 5 times. For n = 40, naive recursion makes 204,668,309 calls and takes about 119,000 µs. The DP version takes 0.012 µs, millions of times faster.",
+          ar: "شجرة الاستدعاءات عند n = 6 فيها 15 استدعاء، و R(4) و R(3) و R(2) بيتحسبوا 2 و 3 و 5 مرات. عند n = 40، الـ Recursion العادي عمل 204,668,309 استدعاء وأخد حوالي 119,000 ميكرو ثانية. نسخة الـ DP أخدت 0.012 ميكرو ثانية، يعني أسرع بملايين المرات.",
         },
         docFile: "Case_3/analysis.md",
         submit: ["Recursion tree for n = 6", "Exponential bound proof", "Timing table", "Explanation of overlapping subproblems"],

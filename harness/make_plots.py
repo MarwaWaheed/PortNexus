@@ -231,6 +231,46 @@ def plot_3_3():
     save(fig, "task-3-3-timing.svg", "Source: outputs/case3-task3.txt (g++ -O2)")
 
 
+def plot_3_3_tree(n=6):
+    """Draw the complete naive-recursion tree for R(n); leaves are the base cases R(1), R(2)."""
+    nodes, edges = [], []
+
+    def build(k, depth):
+        idx = len(nodes)
+        nodes.append([k, depth, 0.0])
+        if k > 2:
+            left = build(k - 1, depth + 1)
+            right = build(k - 2, depth + 1)
+            edges.extend([(idx, left), (idx, right)])
+            nodes[idx][2] = (nodes[left][2] + nodes[right][2]) / 2
+        else:
+            nodes[idx][2] = build.next_x
+            build.next_x += 1
+        return idx
+
+    build.next_x = 0
+    build(n, 0)
+    fig, ax = plt.subplots(figsize=(9, 4.6))
+    ax.grid(False)
+    ax.axis("off")
+    for a, b in edges:
+        ax.plot([nodes[a][2], nodes[b][2]], [-nodes[a][1], -nodes[b][1]], color="#bdbdbd", lw=1.3, zorder=1)
+    for k, d, x in nodes:
+        base = k <= 2
+        ax.scatter(x, -d, s=820, color="white" if base else S1, edgecolors=S2 if base else S1, linewidths=2, zorder=2)
+        ax.text(x, -d, f"R{k}", ha="center", va="center", fontsize=10, fontweight="bold",
+                color=INK if base else "white", zorder=3)
+    leaves = sum(1 for k, _, _ in nodes if k <= 2)
+    ax.set_title(f"Task 3.3 · Recursion tree for R({n}): {len(nodes)} calls, {leaves} base-case leaves")
+    ax.set_xlim(-0.7, build.next_x - 0.3)
+    ax.set_ylim(-max(d for _, d, _ in nodes) - 0.6, 0.6)
+    ax.scatter([], [], s=120, color=S1, label="recursive call (n > 2)")
+    ax.scatter([], [], s=120, color="white", edgecolors=S2, linewidths=2, label="base case R(1) = 1 or R(2) = 2")
+    ax.legend(loc="lower right", frameon=False, fontsize=9)
+    save(fig, "task-3-3-recursion-tree.svg",
+         "R(4) is computed 2×, R(3) 3×, R(2) 5×: overlapping subproblems. T(6) = 15 calls; R(6) = 13 routes")
+
+
 # ---------------------------------------------------------------- 3.4
 def plot_3_4():
     n = [2 ** k for k in range(1, 11)]
@@ -361,5 +401,5 @@ def plot_2_4():
 
 if __name__ == "__main__":
     PLOTS.mkdir(exist_ok=True)
-    for fn in (plot_1_1, plot_1_1_hybrid, plot_1_2, plot_1_3, plot_1_4, plot_2_2, plot_2_3, plot_2_4, plot_3_1, plot_3_3, plot_3_4, plot_4_3):
+    for fn in (plot_1_1, plot_1_1_hybrid, plot_1_2, plot_1_3, plot_1_4, plot_2_2, plot_2_3, plot_2_4, plot_3_1, plot_3_3, plot_3_3_tree, plot_3_4, plot_4_3):
         fn()

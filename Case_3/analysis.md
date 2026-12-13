@@ -65,7 +65,9 @@ R6
    └─ R2
 ~~~
 
-There are 15 calls and 13 routes. Monotonicity yields T(n)≥2T(n−2); starting at n=3,4 gives T(n)≥2ⁿᐟ² for n≥3. For the upper induction, T(n)≤(2ⁿ⁻¹−1)+(2ⁿ⁻²−1)+1≤2ⁿ−1. The iterative DP reuses each computed state instead of recomputing R(4), R(3), and smaller overlapping states. It uses Θ(n) time and Θ(1) auxiliary space.
+![Recursion tree for R(6)](../plots/task-3-3-recursion-tree.svg)
+
+There are 15 calls and 13 routes. The 8 leaves are base cases (5 × R2 = 10 and 3 × R1 = 3, summing to 13 routes), and the 7 internal nodes are recursive calls. Recurrence check: T(3)=3, T(4)=5, T(5)=9, T(6)=T(5)+T(4)+1=15. Monotonicity yields T(n)≥2T(n−2); starting at n=3,4 gives T(n)≥2ⁿᐟ² for n≥3. For the upper induction, T(n)≤(2ⁿ⁻¹−1)+(2ⁿ⁻²−1)+1≤2ⁿ−1. The iterative DP reuses each computed state instead of recomputing R(4), R(3), and smaller overlapping states. It uses Θ(n) time and Θ(1) auxiliary space.
 
 | n | Routes | Calls | Naive µs | Iterative µs |
 | ---: | ---: | ---: | ---: | ---: |
