@@ -441,6 +441,7 @@ const CASES = [
         },
         codeFile: "fragments",
         outFile: "Case 4/Task 1/analysis.md",
+        docFile: "Case 4/Task 1/analysis.md",
         submit: ["Summary table for F1–F9", "Step-by-step mathematical derivations", "Which fragments violate Master Theorem conditions"],
       },
       {
@@ -504,6 +505,7 @@ const I18N = {
     hApproach: "Approaches compared", hFinding: "Key result", hSubmit: "What to submit", hExample: "Example",
     openTask: "Open task →",
     fullReport: "Read the full report",
+    reportKicker: "Full report", reportToc: "In this report", reportHere: "This task", reportClose: "Close", reportFail: "Could not load this report.",
     staffTitle: "Supervision", teamTitle: "Team members",
     copy: "Copy", copied: "Copied!",
   },
@@ -526,6 +528,7 @@ const I18N = {
     hApproach: "الطرق اللي بنقارنها", hFinding: "أهم نتيجة", hSubmit: "المطلوب تسليمه", hExample: "مثال",
     openTask: "← افتح التاسك",
     fullReport: "اقرا التقرير كامل",
+    reportKicker: "التقرير الكامل", reportToc: "محتوى التقرير", reportHere: "التاسك ده", reportClose: "إغلاق", reportFail: "مقدرناش نحمّل التقرير.",
     staffTitle: "الإشراف", teamTitle: "أعضاء الفريق",
     copy: "نسخ", copied: "اتنسخ!",
   },

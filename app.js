@@ -134,7 +134,9 @@ function renderTask() {
       <div class="box out"><h4><span class="ic">📤</span>${t("hOutput")}</h4><p>${esc(tx(task.output))}</p></div>
       <div class="box wide"><h4><span class="ic">⚙️</span>${t("hApproach")}</h4><div class="chips">${task.approaches.map((a) => `<span class="chip">${esc(a)}</span>`).join("")}</div></div>
       <div class="box find wide"><h4><span class="ic">🏆</span>${t("hFinding")}</h4><p>${esc(tx(task.finding))}</p>
-        ${task.docFile ? `<a class="doc-link" href="${encodeURI(task.docFile)}" target="_blank" rel="noopener">📄 ${t("fullReport")}</a>` : ""}</div>`;
+        ${task.docFile ? `<a class="doc-link" href="${encodeURI(task.docFile)}" data-doc>📄 ${t("fullReport")} <span class="arr">→</span></a>` : ""}</div>`;
+    const link = explain.querySelector("[data-doc]");
+    if (link) link.addEventListener("click", (e) => { e.preventDefault(); openReport(task); });
     explain.style.animation = "none"; void explain.offsetWidth; explain.style.animation = "";
   } else {
     showCode();
@@ -193,6 +195,156 @@ document.getElementById("copy-btn").addEventListener("click", async (e) => {
   } catch { e.target.textContent = "✗"; }
   setTimeout(() => (e.target.textContent = t("copy")), 1500);
 });
+
+/* ---------- Report viewer ---------- */
+const reportEl = document.createElement("div");
+reportEl.className = "report";
+reportEl.hidden = true;
+reportEl.innerHTML = `
+  <div class="report-backdrop" data-close></div>
+  <article class="report-panel" role="dialog" aria-modal="true" aria-labelledby="report-title">
+    <div class="report-progress"><i></i></div>
+    <header class="report-head">
+      <svg class="report-waves" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 30 Q 75 10 150 30 T 300 30 T 450 30 T 600 30 T 750 30 T 900 30 T 1050 30 T 1200 30 T 1350 30 V60 H0Z" />
+        <path d="M0 38 Q 75 22 150 38 T 300 38 T 450 38 T 600 38 T 750 38 T 900 38 T 1050 38 T 1200 38 T 1350 38 V60 H0Z" />
+      </svg>
+      <span class="report-icon" id="report-icon"></span>
+      <div class="report-titles">
+        <p class="report-kicker" id="report-kicker"></p>
+        <h2 id="report-title"></h2>
+      </div>
+      <button class="report-close" data-close aria-label="Close">✕</button>
+    </header>
+    <div class="report-scroll" id="report-scroll">
+      <div class="report-layout">
+        <nav class="report-toc" id="report-toc"></nav>
+        <div class="report-body" id="report-body" dir="ltr"></div>
+      </div>
+    </div>
+  </article>`;
+document.body.appendChild(reportEl);
+
+const rScroll = reportEl.querySelector("#report-scroll");
+const rBody = reportEl.querySelector("#report-body");
+const rToc = reportEl.querySelector("#report-toc");
+const rBar = reportEl.querySelector(".report-progress i");
+let rLastFocus = null;
+
+function mdToHtml(md) {
+  if (window.marked) return marked.parse(md);
+  return `<pre>${esc(md)}</pre>`;
+}
+
+/* Split the rendered report into one animated card per "## " section. */
+function buildSections(html) {
+  const tmp = document.createElement("div");
+  tmp.innerHTML = html;
+  const h1 = tmp.querySelector("h1");
+  const title = h1 ? h1.textContent : "";
+  if (h1) h1.remove();
+
+  const sections = [];
+  let cur = { head: null, nodes: [] };
+  [...tmp.childNodes].forEach((n) => {
+    if (n.nodeName === "H2") { if (cur.head || cur.nodes.some((x) => x.textContent.trim())) sections.push(cur); cur = { head: n, nodes: [] }; }
+    else cur.nodes.push(n);
+  });
+  sections.push(cur);
+
+  const out = sections.map((s, i) => {
+    const sec = document.createElement("section");
+    sec.className = "r-sec";
+    sec.style.setProperty("--d", `${Math.min(i, 4) * 80}ms`);
+    let label = "";
+    if (s.head) {
+      const text = s.head.textContent;
+      const m = text.match(/^(\d\.\d)\s*[—-]\s*(.+)$/);
+      label = m ? m[2] : text;
+      sec.id = m ? `r-${m[1].replace(".", "-")}` : `r-sec-${i}`;
+      sec.dataset.task = m ? m[1] : "";
+      sec.innerHTML = `<h3>${m ? `<span class="r-badge">${esc(m[1])}</span>` : ""}${esc(label)}</h3>`;
+    } else sec.id = `r-sec-${i}`;
+    s.nodes.forEach((n) => sec.appendChild(n));
+    sec.querySelectorAll("table").forEach((tb) => {
+      const wrap = document.createElement("div");
+      wrap.className = "r-table";
+      tb.replaceWith(wrap);
+      wrap.appendChild(tb);
+      tb.querySelectorAll("tbody tr").forEach((tr, k) => tr.style.setProperty("--i", k));
+    });
+    sec.querySelectorAll("a[href]").forEach((a) => { a.target = "_blank"; a.rel = "noopener"; });
+    sec.querySelectorAll("li").forEach((li, k) => li.style.setProperty("--i", k));
+    return { el: sec, label, id: sec.id, task: sec.dataset.task };
+  });
+  return { title, sections: out };
+}
+
+async function openReport(task) {
+  rLastFocus = document.activeElement;
+  const c = task.caseRef;
+  reportEl.style.setProperty("--c", c.color);
+  reportEl.querySelector("#report-icon").textContent = c.icon;
+  reportEl.querySelector("#report-kicker").textContent = `Case ${c.id} · ${t("reportKicker")}`;
+  reportEl.querySelector("#report-title").textContent = c.title;
+  reportEl.querySelector(".report-close").setAttribute("aria-label", t("reportClose"));
+  rBody.innerHTML = `<div class="r-loading"><span></span><span></span><span></span></div>`;
+  rToc.innerHTML = "";
+  reportEl.hidden = false;
+  document.body.classList.add("report-open");
+  requestAnimationFrame(() => reportEl.classList.add("open"));
+  reportEl.querySelector(".report-close").focus();
+
+  let md;
+  try { md = await load(task.docFile); }
+  catch { rBody.innerHTML = `<p class="r-fail">${t("reportFail")}</p>`; return; }
+
+  const { title, sections } = buildSections(mdToHtml(md));
+  if (!sections.some((s) => s.label)) reportEl.querySelector("#report-title").textContent = title || c.title;
+  rBody.innerHTML = "";
+  sections.forEach((s) => rBody.appendChild(s.el));
+
+  const named = sections.filter((s) => s.label);
+  rToc.hidden = named.length < 2;
+  rToc.innerHTML = `<p>${t("reportToc")}</p>` + named.map((s) =>
+    `<a href="#${s.id}" data-target="${s.id}">${s.task ? `<b>${esc(s.task)}</b>` : "<b>★</b>"}<span>${esc(s.label)}</span></a>`).join("");
+  rToc.querySelectorAll("a").forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault();
+    document.getElementById(a.dataset.target).scrollIntoView({ behavior: "smooth", block: "start" });
+  }));
+
+  const target = sections.find((s) => s.task === task.id);
+  rScroll.scrollTop = 0;
+  if (target) {
+    target.el.classList.add("here");
+    target.el.querySelector("h3").insertAdjacentHTML("beforeend", `<span class="r-here">${t("reportHere")}</span>`);
+    setTimeout(() => target.el.scrollIntoView({ behavior: "smooth", block: "start" }), 450);
+  }
+  onReportScroll();
+}
+
+function onReportScroll() {
+  const max = rScroll.scrollHeight - rScroll.clientHeight;
+  rBar.style.transform = `scaleX(${max > 0 ? rScroll.scrollTop / max : 1})`;
+  let active = null;
+  const view = rScroll.scrollTop + rScroll.clientHeight;
+  rBody.querySelectorAll(".r-sec").forEach((s) => {
+    if (s.offsetTop - rScroll.scrollTop < 160) active = s.id;
+    if (s.offsetTop < view - 40) s.classList.add("in");
+  });
+  rToc.querySelectorAll("a").forEach((a) => a.classList.toggle("active", a.dataset.target === active));
+}
+rScroll.addEventListener("scroll", onReportScroll, { passive: true });
+
+function closeReport() {
+  if (reportEl.hidden) return;
+  reportEl.classList.remove("open");
+  document.body.classList.remove("report-open");
+  setTimeout(() => { reportEl.hidden = true; }, 320);
+  if (rLastFocus) rLastFocus.focus();
+}
+reportEl.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", closeReport));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeReport(); });
 
 /* ---------- Team ---------- */
 function renderTeam() {
