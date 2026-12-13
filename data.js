@@ -107,6 +107,7 @@ const CASES = [
           en: "With 1,000 random vessels, merge sort needed 8,725 comparisons while selection sort needed 499,500. On a nearly sorted list, insertion sort and the adaptive hybrid needed only about 2,000–3,000.",
           ar: "مع 1000 سفينة عشوائية، الـ Merge sort عمل 8,725 مقارنة بس، والـ Selection sort عمل 499,500. ولما القائمة شبه مترتبة، الـ Insertion والـ Adaptive احتاجوا حوالي 2,000–3,000 بس.",
         },
+        docFile: "Case 1/analysis.md",
         submit: ["Comparison table", "Recurrence derivations (Master Theorem + backward substitution)", "Adaptive algorithm with its complexity analysis"],
       },
       {
@@ -131,6 +132,7 @@ const CASES = [
           en: "Brute force is faster for tiny lists. Sort-then-scan wins from N ≈ 21 on this machine, and at N = 1,024 it is about 15× faster.",
           ar: "الـ Brute force أسرع في القوائم الصغيرة جدًا. الـ Sort then scan بيكسب من أول N ≈ 21 على الجهاز ده، وعند N = 1024 بيبقى أسرع بحوالي 15 مرة.",
         },
+        docFile: "Case 1/analysis.md",
         submit: ["Pseudocode for both methods", "Summation derivation of worst-case comparisons", "Empirical crossover plot/table"],
       },
       {
@@ -155,6 +157,7 @@ const CASES = [
           en: "For 1,000,000 IDs, linear search made 1,000,000 comparisons and binary search made 20. After about 217 queries, sorting once plus binary search is faster overall.",
           ar: "في قائمة المليون، الـ Linear search عمل مليون مقارنة والـ Binary search عمل 20 بس. وبعد حوالي 217 سؤال، الترتيب مرة واحدة + Binary search بيبقى أسرع في المجموع.",
         },
+        docFile: "Case 1/analysis.md",
         submit: ["Complexity analysis", "Worst-case call count", "Break-even calculation", "Experimental verification"],
       },
       {
@@ -179,6 +182,7 @@ const CASES = [
           en: "For a small batch (m = 5), binary insertion wins with only 68 comparisons. For m = n, the two-pointer merge wins easily: 19,999 comparisons, while binary insertion needs about 50 million shifts.",
           ar: "في الدفعة الصغيرة (m = 5)، الـ Binary insertion بيكسب بـ 68 مقارنة بس. لكن لما m = n، الـ Two-pointer merge بيكسب بفرق كبير: 19,999 مقارنة، والـ Binary insertion محتاج حوالي 50 مليون تحريك.",
         },
+        docFile: "Case 1/analysis.md",
         submit: ["Comparative complexity table", "Justified recommendation for m = 5, m = √n and m = n"],
       },
     ],
@@ -216,6 +220,7 @@ const CASES = [
           en: "The value ÷ weight rule is always optimal. Example 1: ratio rule 82 vs highest-value rule 70. Example 2: ratio rule 100 vs lowest-weight rule 55.",
           ar: "قاعدة (القيمة ÷ الوزن) دايمًا بتطلع أحسن حل. مثال 1: قاعدة النسبة 82 وقاعدة أعلى قيمة 70. مثال 2: قاعدة النسبة 100 وقاعدة أقل وزن 55.",
         },
+        docFile: "Case 2/analysis.md",
         submit: ["Pseudocode", "Exchange-argument optimality proof", "Complexity analysis", "Two counterexamples"],
       },
       {
@@ -240,6 +245,7 @@ const CASES = [
           en: "Both versions find the same best load, value 97: ISO-A + 5 t wheat + 4 t crude oil. Version 2 does the bulk filling in O(log m) per subset instead of O(m).",
           ar: "النسختين وصلوا لنفس أحسن حل بقيمة 97: حاوية ISO-A + 5 طن قمح + 4 طن بترول. بس النسخة التانية بتملا البضاعة السايبة في O(log m) لكل تركيبة بدل O(m).",
         },
+        docFile: "Case 2/analysis.md",
         submit: ["Pseudocode for both versions", "Complexity derivations", "Operation estimates for k = 20, m = 10⁵", "Fallback design for k = 35"],
       },
       {
@@ -264,6 +270,7 @@ const CASES = [
           en: "Example: greedy 160 vs optimum 220. Over 500 random cases, greedy was optimal 61.4% of the time, with an average gap of 1.72% and a worst gap of 31.25%.",
           ar: "في المثال: الـ Greedy جاب 160 وأحسن حل 220. وفي الـ 500 حالة العشوائية، الـ Greedy جاب أحسن حل في 61.4% بس، ومتوسط الفرق 1.72% وأسوأ فرق 31.25%.",
         },
+        docFile: "Case 2/analysis.md",
         submit: ["Counterexample", "Statistical experiment summary", "DP vs. exhaustive trade-off explanation"],
       },
       {
@@ -288,6 +295,7 @@ const CASES = [
           en: "Example: greedy 20 vs optimum 27, and the upper bound 27 is tight. In 200 random cases, greedy was optimal in 65 and was 4.21% below the optimum on average.",
           ar: "في المثال: الـ Greedy جاب 20 وأحسن حل 27، والحد الأعلى 27 مضبوط. وفي الـ 200 حالة، الـ Greedy جاب أحسن حل في 65 حالة بس، وكان أقل بمتوسط 4.21%.",
         },
+        docFile: "Case 2/analysis.md",
         submit: ["Comparison table", "Failing instance", "Tightness analysis of the W₁ + W₂ bound"],
       },
     ],
@@ -325,6 +333,7 @@ const CASES = [
           en: "n = 5 takes 31 moves (about 23 minutes). n = 10 takes 1,023 moves (about 12.8 hours). n = 20 takes 1,048,575 moves, about 546 days.",
           ar: "n = 5 محتاجة 31 حركة (حوالي 23 دقيقة). n = 10 محتاجة 1,023 حركة (حوالي 12.8 ساعة). n = 20 محتاجة 1,048,575 حركة، يعني حوالي 546 يوم!",
         },
+        docFile: "Case 3/analysis.md",
         submit: ["Pseudocode", "Recurrence proof", "Runtime table", "Operational recommendation for max stack height"],
       },
       {
@@ -349,6 +358,7 @@ const CASES = [
           en: "The formula C(n) = 2ⁿ⁺¹ − n − 2 matches the counted cost for every n. Containers 1 and 2 tie for the highest wear.",
           ar: "المعادلة C(n) = 2ⁿ⁺¹ − n − 2 طلعت مطابقة للعدّ في كل الحالات. والحاويتين 1 و 2 متعادلين في أعلى استهلاك.",
         },
+        docFile: "Case 3/analysis.md",
         submit: ["Inductive proof", "Closed-form cost derivation", "Verification table for n = 1…10"],
       },
       {
@@ -373,6 +383,7 @@ const CASES = [
           en: "For n = 40, naive recursion makes 204,668,309 calls and takes about 93,000 µs. The DP version takes 0.009 µs, millions of times faster.",
           ar: "عند n = 40، الـ Recursion العادي عمل 204,668,309 استدعاء وأخد حوالي 93,000 ميكرو ثانية. نسخة الـ DP أخدت 0.009 ميكرو ثانية، يعني أسرع بملايين المرات.",
         },
+        docFile: "Case 3/analysis.md",
         submit: ["Recursion tree for n = 6", "Exponential bound proof", "Timing table", "Explanation of overlapping subproblems"],
       },
       {
@@ -397,6 +408,7 @@ const CASES = [
           en: "Method A uses 2n − 2 comparisons (2,046 for n = 1,024). Method B uses 3n/2 − 2 (1,534), about 25% fewer, but both are still Θ(n).",
           ar: "الطريقة A بتعمل 2n − 2 مقارنة (2,046 لما n = 1024). الطريقة B بتعمل 3n/2 − 2 (يعني 1,534)، أقل بحوالي 25%، بس الاتنين لسه Θ(n).",
         },
+        docFile: "Case 3/analysis.md",
         submit: ["Algorithms", "Recurrence solutions", "Exact comparison table", "Asymptotic analysis"],
       },
     ],
