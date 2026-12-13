@@ -97,4 +97,22 @@ Append and re-sort has O((n+m)log(n+m)) comparison-time upper bound. Two-pointer
 
 Binary insertion uses O(m log(n+m)) key comparisons, but shifting can cost Θ(nm) since each inserted item can move the n original items. For m=5 and near-tail inserts, use binary insertion with spare capacity. Use two-pointer merge if the positions are unstructured. At m=√n and m=n, two-pointer merge avoids Θ(n¹·⁵) and Θ(n²) worst-case shifts respectively. An ordered batch entirely at the tail can be appended directly after one boundary comparison.
 
+**Comparative complexity table**
+
+| Strategy | Key comparisons | Element moves / shifts | Total time | Extra space |
+| --- | --- | --- | --- | --- |
+| A. Append and re-sort | O((n+m) log(n+m)) | O((n+m) log(n+m)) | Θ((n+m) log(n+m)) | O(log(n+m)) (in-place sort) |
+| B. Two-pointer merge | min(n,m) … n+m−1 | n+m (copy into output) | Θ(n+m) | Θ(n+m) output buffer |
+| C. Binary-search insertion | Σ ⌈log₂(n+i)⌉ = O(m log(n+m)) | 0 (all at tail) … O(nm) | O(m log(n+m) + nm) | O(1) with spare capacity |
+
+**Measured at n = 10,000, new IDs interleaved through the ledger** (`outputs/case1-task4.txt`)
+
+| Regime | A: comparisons / time | B: comparisons / time | C: comparisons + shifts / time | Recommendation |
+| --- | --- | --- | --- | --- |
+| m = 5 | 209,705 / 0.362 ms | 8,006 / 0.027 ms | 68 + 29,995 / 0.004 ms | **C.** Only Θ(m log n) comparisons and at most m·n shifts, which for constant m is O(n) cheap block moves with no extra buffer. |
+| m = 100 (≈ √n) | 191,308 / 0.361 ms | 10,001 / 0.072 ms | 1,336 + 504,900 / 0.062 ms | **B.** Θ(n) work against C's Θ(n√n) worst-case shifts. At n = 10⁴ the two are still close because shifts are fast memory moves, but C grows as n¹·⁵ and B stays linear. |
+| m = n = 10,000 | 710,566 / 2.280 ms | 19,999 / 0.132 ms | 139,018 + 49,995,000 / 6.266 ms | **B.** Θ(n) against Θ(n²) shifts for C and Θ(n log n) for A; B is 17× faster than A and 47× faster than C. |
+
+When the whole batch lands after the last ledger entry (the "Batch at end" runs), C makes zero shifts and is the fastest for every m. One boundary comparison detects this case, after which the batch can simply be appended.
+
 ![Comparisons and shifts per strategy](../plots/task-1-4-merge.svg)

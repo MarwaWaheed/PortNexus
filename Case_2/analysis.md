@@ -34,6 +34,16 @@ Enumerate whole-container subsets with a take/skip DFS. When a subset fits, comp
 
 Let A be the number of valid leaves and D the visited DFS nodes. Time is O(m log m+D+Am) versus O(m log m+D+A log(m+1)). Prefix storage is O(m); the DFS stack is O(k). At k=20 and m=100,000 with all subsets feasible, the scan visits 104,857,600,000 lots. The optimized version needs at most 17,825,792 prefix-search comparisons, plus sorting, prefix creation and at most 2,097,151 DFS calls. At k=35 the search can visit 34,359,738,368 feasible subsets.
 
+**Why k = 35 is intractable.** The number of subsets doubles with every container, so k=35 has 2³⁵/2²⁰ = 32,768 times more subsets than k=20. At 10⁸ operations per second with m=100,000:
+
+| k | Subsets 2ᵏ | Version 1 (scan) operations | Version 1 time | Version 2 (prefix) operations | Version 2 time |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 20 | 1,048,576 | 1.05 × 10¹¹ | ≈ 17.5 min | 2.2 × 10⁷ | ≈ 0.22 s |
+| 35 | 34,359,738,368 | 3.44 × 10¹⁵ | ≈ 398 days | 6.5 × 10¹¹ | ≈ 1.8 h |
+| 40 | 1,099,511,627,776 | 1.10 × 10¹⁷ | ≈ 35 years | 2.1 × 10¹³ | ≈ 2.4 days |
+
+Version 2 counts 17 prefix-search comparisons per subset (⌈log₂(m+1)⌉) plus 2ᵏ⁺¹−1 DFS calls. Even the optimized version is Θ(2ᵏ log m): the binary search removes the factor m but cannot remove the exponential number of subsets, and a dock operator cannot wait hours for a loading plan that must be recomputed whenever cargo changes. Pruning (skipping subsets that already exceed W) helps on tight capacities but does not change the worst case, so a polynomial fallback is needed.
+
 Fallback: discard whole containers exceeding capacity, take the all-fractional relaxation, and split into two candidate plans if its final partial item is a container. The first keeps the fully selected cargo and fills with unused bulk. The second takes that split container whole and fills with bulk. If F is the full contribution and P the fractional contribution, the candidates are worth at least F and P respectively. Their maximum is at least (F+P)/2, hence at least half the true optimum. The fallback costs O((k+m)log(k+m)) and sacrifices exact optimality. A fractional plan that splits only bulk is already feasible and optimal.
 
 **Pseudocode**
