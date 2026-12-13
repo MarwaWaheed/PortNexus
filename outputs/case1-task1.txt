@@ -1,56 +1,56 @@
 
 Small sorted (N = 4)
- Insertion           3 comparisons  0.001 ms  OK
- Selection           6 comparisons  0.001 ms  OK
-     Merge           4 comparisons  0.004 ms  OK
-     Quick           7 comparisons  0.002 ms  OK
-  Adaptive           3 comparisons  0.000 ms  OK
+ Insertion           3 comparisons  0.002 ms  OK
+ Selection           6 comparisons  0.002 ms  OK
+     Merge           4 comparisons  0.012 ms  OK
+     Quick           7 comparisons  0.006 ms  OK
+  Adaptive           3 comparisons  0.001 ms  OK
 
 Small mixed (N = 4)
- Insertion           5 comparisons  0.000 ms  OK
- Selection           6 comparisons  0.000 ms  OK
-     Merge           5 comparisons  0.001 ms  OK
-     Quick           7 comparisons  0.001 ms  OK
-  Adaptive           6 comparisons  0.001 ms  OK
+ Insertion           5 comparisons  0.001 ms  OK
+ Selection           6 comparisons  0.001 ms  OK
+     Merge           5 comparisons  0.003 ms  OK
+     Quick           7 comparisons  0.005 ms  OK
+  Adaptive           6 comparisons  0.003 ms  OK
 
 Small reverse (N = 4)
- Insertion           6 comparisons  0.000 ms  OK
+ Insertion           6 comparisons  0.001 ms  OK
  Selection           6 comparisons  0.000 ms  OK
-     Merge           4 comparisons  0.001 ms  OK
-     Quick           7 comparisons  0.001 ms  OK
-  Adaptive           7 comparisons  0.001 ms  OK
+     Merge           4 comparisons  0.002 ms  OK
+     Quick           7 comparisons  0.004 ms  OK
+  Adaptive           7 comparisons  0.003 ms  OK
 
 Equal ratios (N = 5)
- Insertion           4 comparisons  0.000 ms  OK
- Selection          10 comparisons  0.000 ms  OK
-     Merge           5 comparisons  0.001 ms  OK
-     Quick           7 comparisons  0.001 ms  OK
-  Adaptive           4 comparisons  0.000 ms  OK
+ Insertion           4 comparisons  0.001 ms  OK
+ Selection          10 comparisons  0.001 ms  OK
+     Merge           5 comparisons  0.004 ms  OK
+     Quick           7 comparisons  0.004 ms  OK
+  Adaptive           4 comparisons  0.001 ms  OK
 
 Sorted (N = 1000)
- Insertion         999 comparisons  0.012 ms  OK
- Selection      499500 comparisons  2.097 ms  OK
-     Merge        4932 comparisons  0.283 ms  OK
-     Quick       10216 comparisons  0.086 ms  OK
-  Adaptive         999 comparisons  0.013 ms  OK
+ Insertion         999 comparisons  0.035 ms  OK
+ Selection      499500 comparisons  7.328 ms  OK
+     Merge        4932 comparisons  1.031 ms  OK
+     Quick       10216 comparisons  0.306 ms  OK
+  Adaptive         999 comparisons  0.041 ms  OK
 
 Random (N = 1000)
- Insertion      253104 comparisons  1.172 ms  OK
- Selection      499500 comparisons  2.147 ms  OK
-     Merge        8725 comparisons  0.382 ms  OK
-     Quick       10418 comparisons  0.142 ms  OK
-  Adaptive        9227 comparisons  0.296 ms  OK
+ Insertion      253104 comparisons  4.346 ms  OK
+ Selection      499500 comparisons  7.078 ms  OK
+     Merge        8725 comparisons  1.011 ms  OK
+     Quick       10418 comparisons  0.682 ms  OK
+  Adaptive        9227 comparisons  0.946 ms  OK
 
 Two vessels out of place (N = 1000)
- Insertion        2994 comparisons  0.021 ms  OK
- Selection      499500 comparisons  2.249 ms  OK
-     Merge        5930 comparisons  0.256 ms  OK
-     Quick       10216 comparisons  0.090 ms  OK
-  Adaptive        1998 comparisons  0.061 ms  OK
+ Insertion        2994 comparisons  0.093 ms  OK
+ Selection      499500 comparisons  7.445 ms  OK
+     Merge        5930 comparisons  0.924 ms  OK
+     Quick       10216 comparisons  0.335 ms  OK
+  Adaptive        1998 comparisons  0.205 ms  OK
 
 Reverse (N = 1000)
- Insertion      499500 comparisons  1.616 ms  OK
- Selection      499500 comparisons  2.084 ms  OK
-     Merge        5044 comparisons  0.240 ms  OK
-     Quick       10370 comparisons  0.091 ms  OK
-  Adaptive        5931 comparisons  0.255 ms  OK
+ Insertion      499500 comparisons  5.919 ms  OK
+ Selection      499500 comparisons  7.309 ms  OK
+     Merge        5044 comparisons  0.850 ms  OK
+     Quick       10370 comparisons  0.319 ms  OK
+  Adaptive        5931 comparisons  0.818 ms  OK

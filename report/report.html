@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>PortNexus — Technical Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Inter", Arial, sans-serif; color: #13263a; font-size: 10.2pt; line-height: 1.55; margin: 0; }
+  h1, h2, h3 { color: #0f2c47; line-height: 1.25; break-after: avoid; }
+  h1 { font-size: 20pt; margin: 0 0 4mm; }
+  h2 { font-size: 13.5pt; margin: 7mm 0 2.5mm; padding-bottom: 1.5mm; border-bottom: 2px solid #f28c28; }
+  h3 { font-size: 11pt; margin: 5mm 0 2mm; }
+  p { margin: 0 0 2.6mm; text-align: justify; }
+  a { color: #1565a8; text-decoration: none; }
+  code { font-family: "JetBrains Mono", Consolas, monospace; font-size: 8.6pt; background: #eef3f8; padding: 0 1mm; border-radius: 1mm; }
+  pre { background: #f5f8fb; border: 1px solid #e1e8f0; border-left: 3px solid #1565a8; border-radius: 2mm; padding: 3mm 4mm; font-size: 8.4pt; line-height: 1.45; white-space: pre-wrap; break-inside: avoid; }
+  pre code { background: none; padding: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 3mm 0 4mm; font-size: 8.8pt; break-inside: avoid; }
+  th { background: #0f2c47; color: #fff; text-align: left; padding: 1.6mm 2.4mm; font-weight: 600; }
+  td { padding: 1.4mm 2.4mm; border-bottom: 1px solid #e1e8f0; font-variant-numeric: tabular-nums; }
+  tr:nth-child(even) td { background: #f7fafc; }
+  img { display: block; width: 100%; height: auto; margin: 3mm 0 1mm; break-inside: avoid; }
+  figure { margin: 3mm 0 4mm; break-inside: avoid; }
+  figcaption { font-size: 8.4pt; color: #5b6e82; text-align: center; }
+  ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+  li { margin-bottom: 1.2mm; }
+
+  .cover { height: 255mm; display: flex; flex-direction: column; justify-content: space-between; break-after: page; }
+  .cover .band { background: linear-gradient(120deg, #071a2e, #123a63); color: #fff; padding: 18mm 14mm; border-radius: 4mm; }
+  .cover .kicker { color: #f6b26b; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; font-size: 9pt; }
+  .cover h1 { color: #fff; font-size: 30pt; margin: 4mm 0 2mm; }
+  .cover .sub { font-size: 13pt; color: #cfe3f5; }
+  .cover .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .cover .meta h3 { margin: 0 0 2mm; font-size: 9pt; text-transform: uppercase; letter-spacing: .08em; color: #5b6e82; }
+  .cover .meta p, .cover .meta li { font-size: 11pt; text-align: left; }
+  .cover .meta ul { list-style: none; padding: 0; }
+  .toc { break-after: page; }
+  .toc ol { list-style: none; padding: 0; }
+  .toc li { display: flex; gap: 3mm; padding: 1.6mm 0; border-bottom: 1px dotted #c9d4e0; font-size: 10.5pt; }
+  .toc li b { color: #f28c28; min-width: 12mm; }
+  .case { break-before: page; }
+  .case-head { background: #0f2c47; color: #fff; padding: 6mm 7mm; border-radius: 3mm; margin-bottom: 5mm; }
+  .case-head .kicker { color: #f6b26b; font-weight: 800; font-size: 8.5pt; letter-spacing: .12em; text-transform: uppercase; }
+  .case-head h1 { color: #fff; margin: 1mm 0 0; font-size: 18pt; }
+  .case-head p { color: #cfe3f5; margin: 2mm 0 0; }
+  .summary-box { background: #f1faf4; border-left: 4px solid #3aa76d; padding: 3mm 5mm; border-radius: 2mm; margin: 3mm 0 4mm; }
+  .note { color: #5b6e82; font-size: 8.8pt; }
+</style>
+</head>
+<body>
+<div id="doc">Building report…</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="../data.js"></script>
+<script>
+const SOURCES = {
+  1: ["../Case_1/analysis.md"],
+  2: ["../Case_2/analysis.md"],
+  3: ["../Case_3/analysis.md"],
+  4: ["../Case_4/Task_1/analysis.md", "../Case_4/Task_2/defect-report.md", "../Case_4/Task_3/optimization.md"],
+};
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+async function md(path) {
+  const text = await (await fetch(path)).text();
+  const box = document.createElement("div");
+  box.innerHTML = marked.parse(text);
+  box.querySelectorAll("img").forEach((img) => {
+    img.src = new URL(img.getAttribute("src"), new URL(path, location.href)).href;
+    const fig = document.createElement("figure");
+    img.replaceWith(fig);
+    fig.append(img);
+    fig.insertAdjacentHTML("beforeend", `<figcaption>Figure: ${esc(img.alt)}</figcaption>`);
+  });
+  // Demote headings by one level so each file nests under its case.
+  box.querySelectorAll("h2").forEach((h) => { const n = document.createElement("h3"); n.innerHTML = h.innerHTML; h.replaceWith(n); });
+  box.querySelectorAll("h1").forEach((h) => { if (/^Case \d/.test(h.textContent)) h.remove(); });
+  box.querySelectorAll("h1").forEach((h) => { const n = document.createElement("h2"); n.innerHTML = h.innerHTML; h.replaceWith(n); });
+  return box.innerHTML;
+}
+
+async function build() {
+  const members = TEAM.members.map((m) => `<li>${esc(m.name)}</li>`).join("");
+  const staff = TEAM.staff.map((m) => esc(m.name)).join(", ");
+  let html = `
+  <section class="cover">
+    <div class="band">
+      <div class="kicker">CS 201 · Algorithm Design · Fall 2026–2027</div>
+      <h1>PortNexus Automated Container Terminal</h1>
+      <div class="sub">Technical Report — four cases, fifteen tasks, two or more algorithms per task</div>
+    </div>
+    <div class="meta">
+      <div><h3>Team</h3><ul>${members}</ul></div>
+      <div>
+        <h3>Supervisor</h3><p>${staff}</p>
+        <h3 style="margin-top:6mm">Deliverables</h3>
+        <p>Website: <a href="https://portnexus-reio.vercel.app/">portnexus-reio.vercel.app</a><br/>
+        Code: <a href="https://github.com/MarwaWaheed/PortNexus">github.com/MarwaWaheed/PortNexus</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="toc">
+    <h1>Contents</h1>
+    <ol>
+      <li><b>1</b>Executive summary</li>
+      <li><b>2</b>Method: harness, counters and measurement</li>
+      ${CASES.map((c) => `<li><b>${c.id + 2}</b>Case ${c.id} — ${esc(c.title)} (${c.tasks.map((t) => t.id).join(", ")})</li>`).join("")}
+      <li><b>7</b>Appendix — code fragments F1–F9 and how to reproduce</li>
+    </ol>
+  </section>
+
+  <section>
+    <h1>1 · Executive summary</h1>
+    <p>PortNexus models a container terminal whose daily operations are algorithm problems: scheduling ships, catching duplicate customs records, looking up hazardous cargo, merging gate check-ins, loading vessels and barges, re-marshaling container stacks, routing AGVs, reading weighbridge sensors and auditing the terminal's own software. For each of the fifteen tasks we implemented at least two approaches in C++17, counted their basic operations with a shared harness, timed them, derived their exact or asymptotic complexity, and chose the best method with a justification.</p>
+    <div class="summary-box">
+      <ul>
+        <li><b>Sorting (1.1).</b> On 1,000 random vessels merge sort needs 8,725 comparisons against 499,500 for selection sort. Our adaptive natural merge sort needs only 1,998 comparisons when two vessels are out of place, and n − 1 on sorted input.</li>
+        <li><b>Duplicates (1.2).</b> Brute force is Θ(n²) with exactly n(n−1)/2 worst-case comparisons. Sort-then-scan (Θ(n log n)) wins at every measured size from N₀ = 24 and is about 15× faster at N = 1,024.</li>
+        <li><b>Searching (1.3).</b> Binary search answers a query on 1,000,000 IDs with 20 comparisons (21 recursive calls including the empty-range call). Sorting once pays off after q = 20 queries in comparison counts and after about q = 226 queries in measured time.</li>
+        <li><b>Merging (1.4).</b> Binary insertion is fastest for m = 5 (68 comparisons; its few block shifts are cheap memory moves); the two-pointer merge (at most n + m − 1 comparisons) is best for m = √n and m = n, where insertion needs about 50 million shifts.</li>
+        <li><b>Greedy and knapsack (Case 2).</b> The value-to-weight rule is provably optimal for divisible cargo. With whole containers it reached the optimum in only 61.4% of 500 random instances (maximum gap 31.25%), which motivates exact search or DP. Prefix sums with binary search cut the hybrid fill step from O(m) to O(log m) per subset.</li>
+        <li><b>Recursion (Case 3).</b> Re-marshaling needs exactly 2ⁿ − 1 crane moves (546 days for n = 20 at 45 s per move); the wear cost is C(n) = 2ⁿ⁺¹ − n − 2. Dynamic programming counts AGV routes for n = 40 about ten million times faster than naive recursion. Divide and conquer finds min and max with 3n/2 − 2 comparisons instead of 2n − 2.</li>
+        <li><b>Code audit (Case 4).</b> F7 and F8 fail on valid inputs (n = 1; n = 0 or 2) and F3/F6 overflow for large n. After repair, the two slowest fragments are rewritten: F5 from Θ(2ⁿ) to Θ(1) and F8 from Θ(φⁿ) to Θ(n).</li>
+      </ul>
+    </div>
+    <p>All numbers in this report come from the programs in the repository, built with <code>g++ -O2 -std=c++17</code>. Operation counts are exact and reproducible; timings are medians and vary between machines, which is why every timing conclusion is stated together with the operation-count argument behind it.</p>
+
+    <h1 style="margin-top:9mm">2 · Method</h1>
+    <p><b>Shared test harness.</b> Every task program includes <code>harness/harness.hpp</code>. It provides <code>OpCounter</code> (counted comparisons, moves/shifts, calls and generic work), a <code>Timer</code> with median-of-runs helpers, and <code>check()</code> assertions that verify each result (for example that every sort really sorts, that greedy never beats the exhaustive optimum, and that measured move counts equal 2ⁿ − 1). <code>harness/run_all.py</code> builds and runs all fourteen programs, saves their output to <code>outputs/</code>, and reports any failed check; <code>harness/make_plots.py</code> draws every figure in this report directly from those outputs.</p>
+    <p><b>Counting conventions.</b> A comparison is one logical key comparison (for vessels, one cross-multiplied ratio comparison). Recursive call counts include base-case calls, including the empty-range call that returns −1 in binary search. Timing tables use the median of repeated runs to reduce noise.</p>
+  </section>`;
+
+  for (const c of CASES) {
+    html += `<section class="case">
+      <div class="case-head"><div class="kicker">Case ${c.id} · ${esc(c.paradigm)}</div><h1>${esc(c.title)}</h1><p>${esc(c.story.en)}</p></div>`;
+    for (const src of SOURCES[c.id]) html += await md(src);
+    html += `</section>`;
+  }
+
+  html += `<section class="case">
+    <div class="case-head"><div class="kicker">Appendix</div><h1>Code fragments and reproduction</h1></div>
+    <h2>Code fragments F1–F9 (Case 4)</h2>
+    <pre><code>${esc(FRAGMENTS)}</code></pre>
+    <h2>How to reproduce every result</h2>
+    <pre><code>python harness/run_all.py      # build + run all 14 programs, write outputs/, run all checks
+python harness/make_plots.py   # redraw every figure in plots/ from outputs/
+
+# or a single task:
+g++ -O2 -std=c++17 Case_1/Task_3/main.cpp -o task13 &amp;&amp; ./task13</code></pre>
+    <p>Repository layout: <code>Case_1/</code> … <code>Case_4/</code> (one folder per task with <code>main.cpp</code>, plus the analysis files), <code>harness/</code> (shared counters, runner, plot script), <code>outputs/</code> (raw program output), <code>plots/</code> (figures), <code>report/</code> (this report).</p>
+  </section>`;
+
+  document.getElementById("doc").innerHTML = html;
+  await Promise.all([...document.images].map((img) => img.complete ? 0 : new Promise((r) => { img.onload = img.onerror = r; })));
+  await document.fonts.ready;
+  document.body.dataset.ready = "1";
+}
+build();
+</script>
+</body>
+</html>

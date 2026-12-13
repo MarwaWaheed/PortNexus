@@ -132,6 +132,7 @@ function renderTask() {
         ${task.example ? `<pre data-label="${t("hExample")}">${esc(task.example)}</pre>` : ""}
       </div>
       <div class="box out"><h4><span class="ic">📤</span>${t("hOutput")}</h4><p>${esc(tx(task.output))}</p></div>
+      ${task.plot ? `<div class="box wide plot"><h4><span class="ic">📈</span>${t("hPlot")}</h4><img src="${encodeURI(task.plot)}" alt="${esc(task.title)}" loading="lazy" /></div>` : ""}
       <div class="box wide"><h4><span class="ic">⚙️</span>${t("hApproach")}</h4><div class="chips">${task.approaches.map((a) => `<span class="chip">${esc(a)}</span>`).join("")}</div></div>
       <div class="box find wide"><h4><span class="ic">🏆</span>${t("hFinding")}</h4><p>${esc(tx(task.finding))}</p>
         ${task.docFile ? `<a class="doc-link" href="${encodeURI(task.docFile)}" data-doc>📄 ${t("fullReport")} <span class="arr">→</span></a>` : ""}</div>`;
@@ -164,7 +165,7 @@ async function showCode() {
 
   const [ci, ti] = task.id.split(".");
   const url = currentTab === "code"
-    ? task.codeFile || `Case ${ci}/Task ${ti}/main.cpp`
+    ? task.codeFile || `Case_${ci}/Task_${ti}/main.cpp`
     : task.outFile || `outputs/case${ci}-task${ti}.txt`;
   pathEl.textContent = url;
   el.textContent = "Loading…";
@@ -237,7 +238,7 @@ function mdToHtml(md) {
 }
 
 /* Split the rendered report into one animated card per "## " section. */
-function buildSections(html) {
+function buildSections(html, base) {
   const tmp = document.createElement("div");
   tmp.innerHTML = html;
   const h1 = tmp.querySelector("h1");
@@ -274,6 +275,16 @@ function buildSections(html) {
       tb.querySelectorAll("tbody tr").forEach((tr, k) => tr.style.setProperty("--i", k));
     });
     sec.querySelectorAll("a[href]").forEach((a) => { a.target = "_blank"; a.rel = "noopener"; });
+    sec.querySelectorAll("img").forEach((img) => {
+      img.src = new URL(img.getAttribute("src"), base).href;
+      img.loading = "lazy";
+      const fig = document.createElement("figure");
+      fig.className = "r-fig";
+      img.replaceWith(fig);
+      fig.appendChild(img);
+      if (img.alt) fig.insertAdjacentHTML("beforeend", `<figcaption>${esc(img.alt)}</figcaption>`);
+      if (fig.parentElement.tagName === "P" && !fig.parentElement.textContent.trim()) fig.parentElement.replaceWith(fig);
+    });
     sec.querySelectorAll("li").forEach((li, k) => li.style.setProperty("--i", k));
     return { el: sec, label, id: sec.id, task: sec.dataset.task };
   });
@@ -299,7 +310,7 @@ async function openReport(task) {
   try { md = await load(task.docFile); }
   catch { rBody.innerHTML = `<p class="r-fail">${t("reportFail")}</p>`; return; }
 
-  const { title, sections } = buildSections(mdToHtml(md));
+  const { title, sections } = buildSections(mdToHtml(md), new URL(encodeURI(task.docFile), location.href));
   if (!sections.some((s) => s.label)) reportEl.querySelector("#report-title").textContent = title || c.title;
   rBody.innerHTML = "";
   sections.forEach((s) => rBody.appendChild(s.el));

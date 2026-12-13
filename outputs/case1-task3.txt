@@ -9,14 +9,15 @@ Linear comparisons: 1000000
 Iterative comparisons: 20
 Recursive comparisons: 20
 Recursive calls: 21
+Theoretical break-even q (comparison counts): 20
 
-Sort once (ms): 46.893200
-Linear per query (ms): 0.216427
-Iterative binary per query (ms): 0.000023
-Recursive binary per query (ms): 0.000030
+Sort once (ms): 59.332200
+Linear per query (ms): 0.263623
+Iterative binary per query (ms): 0.000026
+Recursive binary per query (ms): 0.000029
 
-Estimated iterative break-even q: 217
+Estimated iterative break-even q: 226
 q,linear_total_ms,sort_plus_iterative_ms
-108,23.708400,46.896500
-217,48.384500,46.899700
-434,92.470000,46.905500
+113,29.469100,59.335200
+226,61.201000,59.340400
+452,118.362900,59.348300

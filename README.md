@@ -49,27 +49,61 @@ The port is organized into four areas, with 15 problems in total.
 - Moving a 20-container stack takes **1,048,575** crane moves, about **546 days**.
 - Dynamic programming counts AGV routes for n = 40 **millions of times faster** than naive recursion.
 
-Detailed analysis: [Customs](Case%201/analysis.md) · [Stowage](Case%202/analysis.md) · [Cranes](Case%203/analysis.md) · [Complexity](Case%204/Task%201/analysis.md) · [Defects](Case%204/Task%202/defect-report.md) · [Optimization](Case%204/Task%203/optimization.md)
+📄 **Technical report (PDF): [report/PortNexus_Technical_Report.pdf](report/PortNexus_Technical_Report.pdf)**
+
+Detailed analysis: [Customs](Case_1/analysis.md) · [Stowage](Case_2/analysis.md) · [Cranes](Case_3/analysis.md) · [Complexity](Case_4/Task_1/analysis.md) · [Defects](Case_4/Task_2/defect-report.md) · [Optimization](Case_4/Task_3/optimization.md)
 
 ## Project structure
 
 ```
-Case 1/   Customs & vessel tracking      (4 programs + analysis)
-Case 2/   Vessel stowage                 (4 programs + analysis)
-Case 3/   Cranes & yard                  (4 programs + analysis)
-Case 4/   Software audit                 (analysis, defect report, 2 programs)
+Case_1/   Customs & vessel tracking      (Task_1 … Task_4: main.cpp each, + analysis.md)
+Case_2/   Vessel stowage                 (Task_1 … Task_4: main.cpp each, + analysis.md)
+Case_3/   Cranes & yard                  (Task_1 … Task_4: main.cpp each, + analysis.md)
+Case_4/   Software audit                 (Task_1 analysis, Task_2 defect report + code, Task_3 optimization + code)
+harness/  Shared test harness: harness.hpp (operation counters, timers, checks),
+          run_all.py (build + run everything), make_plots.py (draw the figures)
 outputs/  Real output of every program
+plots/    Empirical plots generated from outputs/
+report/   Technical report (PDF) and its source page
 index.html, styles.css, app.js, data.js, art.js, assets/   The website
 ```
 
-## Run the code
+## Build and run
 
-Every task is a standalone C++17 program:
+Requirements: a C++17 compiler (g++ 9 or newer) and Python 3 with matplotlib (only for the plots).
+
+Build and run all 14 programs, save their output to `outputs/` and run every correctness check:
 
 ```bash
-g++ -O2 -std=c++17 -o main "Case 1/Task 1/main.cpp"
-./main
+python harness/run_all.py
 ```
+
+Run only some tasks:
+
+```bash
+python harness/run_all.py 1.3 3.3
+```
+
+Redraw the plots from the saved outputs:
+
+```bash
+python harness/make_plots.py
+```
+
+Or build a single task by hand:
+
+```bash
+g++ -O2 -std=c++17 -o task "Case_1/Task_1/main.cpp"
+./task
+```
+
+### The shared harness
+
+Every program includes `harness/harness.hpp`, which provides:
+
+- `harness::OpCounter`: counted comparisons (`less`, `compare`), moves/shifts, calls and generic work
+- `harness::Timer`, `timeMs`, `medianMs`: wall-clock timing with a median over repeated runs
+- `harness::check` / `harness::summary`: correctness assertions; a program exits with a non-zero code if any check fails
 
 ## Live website
 

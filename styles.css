@@ -468,3 +468,12 @@ body.ar .report-progress i { transform-origin: right; }
   .r-sec { opacity: 1; transform: none; }
   .report-waves path, .report-icon, .report-head::after, .r-sec.in li, .r-sec.in .r-table tbody tr, .r-sec.here { animation: none; }
 }
+
+/* ---------- Plots ---------- */
+.box.plot img { display: block; width: 100%; height: auto; margin-top: .4rem; border-radius: 10px; background: #fff; }
+.box.plot h4 .ic { background: #e8f1fc; }
+.r-fig { margin: 1.2rem 0; padding: 1rem; background: #fff; border: 1px solid var(--border); border-radius: 14px; text-align: center; }
+.r-fig img { display: block; width: 100%; height: auto; }
+.r-fig figcaption { margin-top: .5rem; font-size: .8rem; color: var(--muted); }
+.r-sec.in .r-fig { animation: fadein .6s .4s both; }
+.nav-links a.nav-report { color: var(--orange); font-weight: 700; opacity: 1; }
