@@ -10,7 +10,7 @@
 
 using Count = std::uint64_t;
 using Clock = std::chrono::steady_clock;
-constexpr Count budget = 20000000;
+constexpr Count budget = 3000000000ULL;  // enough for n = 30 (2^31 - 1 calls)
 struct BudgetExhausted {};
 
 int recursiveF5(int n, Count& visits) {
@@ -61,13 +61,14 @@ double measure(Operation op, int n, int repetitions, Count expected) {
 
 int main() {
     std::cout << std::fixed << std::setprecision(8)
-              << "n,F5_reference_ms,F5_completed,F5_fast_ms,F8_recursive_ms,F8_fast_ms,F8_result\n";
+              << "n,F5_reference_ms,F5_completed,F5_calls,F5_full_ms,F5_fast_ms,F8_recursive_ms,F8_fast_ms,F8_result\n";
     for (int n : {10, 20, 30, 40}) {
         Count answer = fastF8(n);
         harness::check(recursiveF8(n) == answer, "recursive and iterative F8 agree");
         harness::check(fastF5(n) == 0, "F5 always returns 0");
         std::vector<double> samples;
         bool completed = true;
+        Count lastVisits = 0;
         for (int trial = 0; trial < 5; ++trial) {
             Count visits = 0;
             auto start = Clock::now();
@@ -76,11 +77,19 @@ int main() {
             } catch (const BudgetExhausted&) {
                 completed = false;
             }
+            lastVisits = visits;
             samples.push_back(std::chrono::duration<double, std::milli>(
                 Clock::now() - start).count());
         }
         std::sort(samples.begin(), samples.end());
+        // Exact call count of the original F5: T(n) = 2T(n-1) + 1, T(0) = 1, so 2^(n+1) - 1.
+        Count calls = (Count{1} << (n + 1)) - 1;
+        if (completed) harness::check(lastVisits == calls, "F5 call count equals 2^(n+1) - 1");
+        // If the budget stopped the run, extrapolate at the measured time per call.
+        double fullMs = completed ? samples[2]
+                                  : samples[2] * static_cast<double>(calls) / static_cast<double>(budget);
         std::cout << n << ',' << samples[2] << ',' << (completed ? "yes" : "no")
+                  << ',' << calls << ',' << fullMs
                   << ',' << measure(fastF5, n, 100000, 0)
                   << ',' << measure(recursiveF8, n, n <= 10 ? 10000 : n <= 20 ? 500 : n <= 30 ? 5 : 1, answer)
                   << ',' << measure(fastF8, n, 100000, answer) << ',' << answer << '\n';

@@ -482,8 +482,8 @@ const CASES = [
         input: { en: "The two slowest fragments and n = 10, 20, 30, 40.", ar: "أبطأ جزئين، و n = 10 و 20 و 30 و 40." },
         output: { en: "Optimized code, old vs. new complexity and a benchmark table.", ar: "الكود المحسّن، الـ Complexity القديمة والجديدة، وجدول قياس السرعة." },
         finding: {
-          en: "F5 always returns 0, so it drops from Θ(2ⁿ) to Θ(1). F8 is Fibonacci, so a simple loop takes it from Θ(φⁿ) to Θ(n). At n = 40, recursive F8 took about 131 ms and the loop took about 0.00001 ms.",
-          ar: "F5 دايمًا بيرجع 0، فبقى Θ(1) بدل Θ(2ⁿ). و F8 هو Fibonacci، فبـ loop بسيطة بقى Θ(n) بدل Θ(φⁿ). عند n = 40، الـ F8 الـ Recursive أخد حوالي 131 مللي ثانية، والـ loop أخدت حوالي 0.00001 مللي ثانية.",
+          en: "F5 always returns 0, so it drops from Θ(2ⁿ) to Θ(1). F8 is Fibonacci, so a simple loop takes it from Θ(φⁿ) to Θ(n). At n = 40, recursive F8 took about 369 ms and the loop about 0.00003 ms. Original F5 needs 2⁴¹ − 1 calls there, about 65 minutes.",
+          ar: "F5 دايمًا بيرجع 0، فبقى Θ(1) بدل Θ(2ⁿ). و F8 هو Fibonacci، فبـ loop بسيطة بقى Θ(n) بدل Θ(φⁿ). عند n = 40، الـ F8 الـ Recursive أخد حوالي 369 مللي ثانية، والـ loop أخدت حوالي 0.00003 مللي ثانية. و F5 الأصلي محتاج 2⁴¹ − 1 نداء، يعني حوالي 65 دقيقة.",
         },
         docFile: "Case_4/Task_3/optimization.md",
         submit: ["Optimized code", "Old vs. new complexity analysis", "Benchmark table"],

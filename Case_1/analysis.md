@@ -77,7 +77,15 @@ SORT-THEN-SCAN(C[0..n-1])
 
 ## 1.3 — Hazardous registry lookup
 
-Linear search checks each ID until a match or the end, so its worst case is n comparisons. Both binary searches test the midpoint and discard half of the active range. One logical comparison checks the key against the midpoint. Count the recursive call that reaches an empty range even though it makes no key comparison.
+Linear search checks each ID until a match or the end, so its worst case is n comparisons. Both binary searches test the midpoint and discard half of the active range. One logical comparison checks the key against the midpoint.
+
+**Call-count convention: the base-case call that returns −1 is included.** When a target is missing, the last recursive call receives an empty range (low > high) and returns −1 at once. It makes no key comparison, but it still creates a stack frame, so we count it as a call. The C++ program increments `calls` on entry, before the empty-range test. An unsuccessful search on n IDs therefore makes ⌊log₂ n⌋+1 key comparisons and ⌊log₂ n⌋+2 calls. If the −1 call were excluded, the call count would equal the comparison count. The extra frame is the only difference between the two conventions.
+
+| Search | Key comparisons (worst, missing) | Stack frames | Extra space |
+| --- | --- | --- | --- |
+| Linear | n | 1 | O(1) |
+| Iterative binary | ⌊log₂ n⌋+1 | 1 | O(1) |
+| Recursive binary | ⌊log₂ n⌋+1 | ⌊log₂ n⌋+2, including the −1 base call | O(log n) |
 
 For the worst case, T(0)=d and T(n)=T(floor(n/2))+c. Backward substitution gives T(n)=T(floor(n/2ʲ))+jc, stopping at j=floor(log₂ n)+1. The Master Theorem has a=1, b=2, f(n)=Θ(1), so the result is Θ(log n). At one million IDs the worst-case unsuccessful query makes 20 key comparisons and 21 recursive calls.
 
